@@ -252,6 +252,8 @@ Under Hyprland 0.57.2: a Dell AW2725DF over USB-C (`DP-3`), MagSafe connected.
 - **The pointer is invisible on the external display with Hyprland's default setting.** It does move there, but nothing is drawn. It is visible on the built-in screen.
   - Default: `cursor.no_hardware_cursors = 2` (auto), and `hyprctl monitors` shows `hardwareCursorsInUse: true` for both screens. The log shows the cursor buffers being imported without an error, and no cursor message in the kernel log.
   - With `cursor.no_hardware_cursors = 1`, so that Hyprland draws the pointer into the picture: visible and smooth on both screens, no flicker or trails.
-  - This points to the hardware cursor on the external output. Not tried: other ports, HDMI, other refresh rates or other desktops, so it is not known whether the driver or Hyprland is at fault.
-- The kernel logged `IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 528375008! Giving up` from the external display's DCP when it was plugged in. The picture was fine.
-- Other refresh rates, adaptive sync, HDR and sound on this display: not tested yet.
+  - This points to the hardware cursor on the external output. Not tried with the hardware cursor: other ports, HDMI, other refresh rates or other desktops, so it is not known whether the driver or Hyprland is at fault.
+- Refresh rates: 143.91, 120 and 59.95 Hz, about 8 seconds each, then back to 239.97 Hz. `hyprctl monitors` showed the requested rate each time. Clean picture at every rate. A white flash, then black for a moment, at the switches.
+- Unplugged with terminal windows open on it: they moved to the built-in screen, on another workspace. Plugged back in: the picture and those windows returned to the external display.
+- The external display's DCP logs `IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock ...! Giving up on frequencies` when it is plugged in and at each rate change (`videoClock` 528375008 at 239.97 Hz). The picture was fine.
+- Adaptive sync, HDR and sound on this display: not tested yet.
