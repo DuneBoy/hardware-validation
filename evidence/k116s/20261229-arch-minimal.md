@@ -241,4 +241,5 @@ Under Hyprland, on the MagSafe charger, balanced power mode, fans on automatic. 
 ## Bluetooth
 
 - AirPods Pro 3: found by a 12-second scan, paired and connected with `bluetoothctl` at the first try. They became the default sound output and microphone in PipeWire by themselves.
-- Playback, their microphone, range, and reconnecting after sleep or a restart: not tested yet.
+- Playback at 10% volume over A2DP with the AAC codec: "Front Left" heard in the left ear and "Front Right" in the right, at the loudness expected for 10%. No problem reported. A few seconds only.
+- Their microphone, longer playback, range, and reconnecting after sleep or a restart: not tested yet.
