@@ -1,0 +1,373 @@
+# Status for k116s. Edit with tools/hv set; history: git log -p status/k116s.yml
+features:
+  av1:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: '1920x1080, 150 frames, 8-bit: identical to software decoding'
+    state: working
+  battery:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Charging and discharging reported correctly; a limit of 80 set at 94% stops
+      charging. Reaching a limit from below not tested
+    state: working
+  bluetooth:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'AirPods Pro 3: paired, AAC playback on the correct sides, reconnect by
+      themselves after deep sleep'
+    state: working
+  boot:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Default command line, to the text login. 0 failed units. aurora-gpu-ready.service
+      inactive, no desktop in this install
+    state: working
+  boot-kbd-internal:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'GRUB: Esc, Enter and arrow keys work. U-Boot''s own prompt not tried'
+    state: partial
+  cam-privacy-led:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'Off by default (capture_privacy mode 0) and Hyprland shows none. With mode
+      raised to 1: green outline or dot for the camera, red dot for the microphones,
+      gone on stop'
+    state: partial
+  camera:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 1920x1080 at 30 fps, picture checked
+    state: working
+  cpu-info:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 18 CPUs online in 3 clusters, maximum 4.608 GHz
+    state: working
+  cpufreq:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: All three clusters reach their maximum (4.38, 4.38 and 4.608 GHz) and idle
+      down to 0.3 GHz
+    state: working
+  cpuidle:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'From the suite: apple_idle, 2 states, 278621 deep entries'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'From the suite: cbc, ctr and ecb drivers of apple-sio registered. No throughput
+      test'
+    state: working
+  deep-sleep:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: One timed cycle, and two with the lid. Screen, input, Wi-Fi, Bluetooth and
+      Touch ID work afterwards
+    state: working
+  display:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Clean picture; brightness keys work from lowest to highest in Hyprland
+    state: working
+  ext-display:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    issue: https://github.com/aurora-silicon/linux/issues/9053
+    kernel: ec75a78e4884
+    note: 2560x1440 at 59.95 to 239.97 Hz over USB-C, hot-plug works on all three
+      ports. In Hyprland 0.57.2 the pointer is invisible there unless cursor.no_hardware_cursors
+      = 1. HDMI not tested
+    state: partial
+  gpu:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 1620 MHz reached and 99% busy for 18 s with a Vulkan compute filter, GLES
+      compute smoke test passes. No 3D program run
+    state: working
+  headphones:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Left and right correct, output switches to the jack. Sometimes a very faint
+      crackle as playback starts; switching back on unplug not tested
+    state: partial
+  input:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Keyboard, two-finger scrolling and click, and Force Touch. Both clicks are
+      felt on release, unlike on macOS
+    state: working
+  jpeg:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 150 frames encoded and 1 decoded at 1920x1080, compared with the source
+      and with software decoding
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Off to brightest
+    state: working
+  magsafe:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Amber while charging, green at the limit and when full
+    state: working
+  mics:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'Speech recorded from the default source and heard on playback. Quiet: peak
+      -22.8 dBFS at default settings'
+    state: working
+  mte:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'From the suite: mte, mtefar and mtestoreonly advertised. No program using
+      it was run'
+    state: working
+  notch:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Hyprland does not keep the camera strip clear by itself; it does with a
+      32-point reserved area plus the default gap. Full-screen windows use the whole
+      panel
+    state: partial
+  nvme:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 1.27 GB file copied and compared, identical. Throughput, TRIM and flush
+      across sleep not tested
+    state: partial
+  power-profiles:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: All three profiles switch and read back; their effect was not measured
+    state: partial
+  prores:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 150 frames of 4:2:2 Standard at 1920x1080 encoded and decoded, compared
+      with the source and with software decoding
+    state: working
+  reboot:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Restart and power off finish cleanly. Watchdog not tested
+    state: working
+  refresh:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 120, 60, 59.94, 50, 48 and 47.95 Hz switched in Hyprland, clean at every
+      rate
+    state: working
+  s2idle:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: One timed cycle on the text console; Wi-Fi works afterwards
+    state: working
+  scaler:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: One NV12 frame from 1920x1080 to 1280x720, picture correct
+    state: working
+  sensors-aop:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Light sensor, accelerometer and gyroscope follow real changes. No lid angle
+      sensor is exposed
+    state: partial
+  sep:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Bound with its host state files; Touch ID enrols and matches through it,
+      also after deep sleep
+    state: working
+  smc:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: TNSz reads 1024 C, the other sensors look normal. Fans work, but from a
+      standstill they first turn about 10 s into full load, with the chip already
+      past 95 C
+    state: partial
+  speakers:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/214
+    kernel: ec75a78e4884
+    note: 'Muted by design on the default install: aurora-speaker-upgrade --check
+      refuses, no protected playback row for AID50. No sound was played'
+    state: broken
+  stub-272:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: OS firmware 27.2; the tool could not read the system firmware version
+    state: partial
+  touchid-internal:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: Enrol, match, no-match, sudo, and match after deep sleep work. Screen unlock
+      not tested
+    state: partial
+  usb:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: A USB-C headphone converter works in one left port. No storage, USB 3 speed
+      or Thunderbolt test
+    state: partial
+  usb-pd:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 45 W (20 V, 2.25 A) accepted on both left ports with a full battery. Right
+      port, charging a battery that is not full, and powering devices not tested
+    state: partial
+  video:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'H.264, HEVC and VP9 at 1920x1080, 150 frames each: identical to software
+      decoding'
+    state: working
+  video-enc:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: H.264 and HEVC at 1920x1080 encode correctly, about 7 times real time. MCTF
+      pre-filter not tested
+    state: partial
+  vrr:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 'Hyprland: adaptive sync active for 40 s with 24 to 120 fps content, no
+      flicker seen. The panel''s real refresh rate was not measured'
+    state: partial
+  wifi:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    kernel: ec75a78e4884
+    note: 1.27 GB downloaded at about 19 MB/s, Wi-Fi 6, 80 MHz. Reconnects after both
+      sleep modes
+    state: working

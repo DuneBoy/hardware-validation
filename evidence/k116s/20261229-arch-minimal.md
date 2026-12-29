@@ -3,7 +3,7 @@
 - Mac: MacBook Pro 16-inch M5 Pro (OLED), `Mac17,12`, board `k116s`
 - Date: 2026-12-29
 - Install: Aurora Installer 0.2.0 Beta 4.1, Arch Linux ARM, Minimal, next to macOS
-- Kernel: `7.4.0-aurora27`
+- Kernel: `7.4.0-aurora27` (`ec75a78e4884`, tag `dist-release-7.4.0-aurora27`)
 - Aura: Stage 2 `1.0.0b23.2-2-gf9939cd4`
 - OS firmware: 27.2. System firmware: not reported by the tool.
 - No desktop installed. Default boot options and kernel.
@@ -257,7 +257,7 @@ Under Hyprland 0.57.2: a Dell AW2725DF over USB-C (`DP-3`), MagSafe connected.
 - **The pointer is invisible on the external display with Hyprland's default setting.** It does move there, but nothing is drawn. It is visible on the built-in screen.
   - Default: `cursor.no_hardware_cursors = 2` (auto), and `hyprctl monitors` shows `hardwareCursorsInUse: true` for both screens. The log shows the cursor buffers being imported without an error, and no cursor message in the kernel log.
   - With `cursor.no_hardware_cursors = 1`, so that Hyprland draws the pointer into the picture: visible and smooth on both screens, no flicker or trails.
-  - This points to the hardware cursor on the external output. Not tried with the hardware cursor: other ports, HDMI, other refresh rates or other desktops, so it is not known whether the driver or Hyprland is at fault.
+  - Cause: the display driver offers one cursor plane, and only the built-in screen can use it (plane 41, `possible_crtcs` 0x1). The other four outputs have a primary and an overlay plane each. Same as [linux#9053](https://github.com/aurora-silicon/linux/issues/9053) on the J813, where a newer Aquamarine package (0.16.0-2.4) made Hyprland fall back to a drawn pointer. This Mac has Aquamarine 0.16.0-2.
 - Refresh rates: 143.91, 120 and 59.95 Hz, about 8 seconds each, then back to 239.97 Hz. `hyprctl monitors` showed the requested rate each time. Clean picture at every rate. A white flash, then black for a moment, at the switches.
 - Unplugged with terminal windows open on it: they moved to the built-in screen, on another workspace. Plugged back in: the picture and those windows returned to the external display.
 - The external display's DCP logs `IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock ...! Giving up on frequencies` when it is plugged in and at each rate change (`videoClock` 528375008 at 239.97 Hz). The picture was fine.
