@@ -78,7 +78,7 @@ Trackpad: see Hyprland below.
 
 - On the MagSafe charger: `Charging`, 88. Unplugged: `Discharging`. Plugged back in: `Charging`.
 - MagSafe light: amber while charging. Green when full: not checked yet.
-- Charge limit: not tested.
+- Charge limit, tested later under Hyprland: with the battery at 94% and charging, `charge_control_end_threshold` was set to 80. Charging stopped: `Not charging` at 0 mA over 30 seconds, still on the charger. The start threshold moved to 75 by itself. The battery was above the limit already, so stopping at 80 on the way up, and holding it over a restart, were not tested.
 - USB-C charging: not tested.
 
 ## Sleep
