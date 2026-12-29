@@ -182,3 +182,10 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
   - With the style set to `dot`: a green dot to the right of the camera housing while the camera ran (360 frames in 12 seconds, 30 fps), and a red dot while the built-in microphones were recording. Each went away when its recording stopped. No kernel errors, `uncovered` stayed 0.
   - Not checked: the recorded sound itself with the indicator on. Not tried: camera and microphones together, a restart with the setting made permanent, and GNOME.
 - Center Stage and full-resolution modes: not tested.
+
+## Touch ID
+
+- `sudo fprintd-enroll` with the right index finger: 6 stages passed, then `enroll-completed`.
+- `fprintd-verify`, run as the normal user: `verify-match` with the enrolled finger, `verify-no-match` with a different finger.
+- `fprintd-enroll` without `sudo` was refused with `PermissionDenied`. It needs a password, and this Hyprland setup has no polkit agent to ask for it. Not a sensor fault.
+- Using it for `sudo`, login or unlocking, and after sleep: not tested yet.
