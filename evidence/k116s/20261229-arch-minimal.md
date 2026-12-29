@@ -1,0 +1,135 @@
+# K116s: Arch Linux ARM Minimal, hands-on results (draft)
+
+- Mac: MacBook Pro 16-inch M5 Pro (OLED), `Mac17,12`, board `k116s`
+- Date: 2026-12-29
+- Install: Aurora Installer 0.2.0 Beta 4.1, Arch Linux ARM, Minimal, next to macOS
+- Kernel: `7.4.0-aurora27`
+- Aura: Stage 2 `1.0.0b23.2-2-gf9939cd4`
+- OS firmware: 27.2. System firmware: not reported by the tool.
+- No desktop installed. Default boot options and kernel.
+
+## `aurora-diag suite`
+
+61 pass, 3 warn, 14 skip, 3 fail, run before any hands-on test. Full output: [20261229-arch-minimal-suite.txt](20261229-arch-minimal-suite.txt). The rows that did not pass, or need an explanation:
+
+| Check | Level | Output |
+|---|---|---|
+| `audio.speakerguardd_v2` | FAIL | speakerguardd-v2 is inactive while internal speaker hardware is present |
+| `sensors.hwmon` | FAIL | out-of-range temperature (>=110 C): TNSz=1024.0 C. Summary row: 272 temp channels (peak 46.25 C), 2 fans |
+| `cpu.pmu` | FAIL | no hardware CPU PMU under /sys/bus/event_source/devices |
+| `boot.gpu_ready` | WARN | aurora-gpu-ready.service inactive, disabled (no desktop installed) |
+| `camera.center-stage` | WARN | libaurora-camera-framing.so missing |
+| `security.stub_fw` | WARN | os=27.2 sys=unknown |
+
+`boot.oops`: 0 kernel oops/BUG/panic or WARNING traces. 0 failed units, taint=4.
+
+- `cpu.pmu`: `t6050-k116s.dts` on `main` sets `&cpu_pmu` to `disabled` until it has been tried on this board.
+- `input.touchscreen`: skipped as "no touchscreen hardware", but this Mac has one. The same file sets the `kiwi` node to `disabled`, because its GPIO functions are not described yet. The touchscreen therefore does not work on this kernel.
+- `cpu.sme`: not in `/proc/cpuinfo`. The kernel hides SME by default on Apple chips without SVE ([linux#6008](https://github.com/aurora-silicon/linux/pull/6008)). Not tried with it switched on.
+
+## Speakers
+
+`aurora-speaker-upgrade --check` (silent, nothing switched on):
+
+- identity: pass, k116s, AID50
+- acquire: pass, tuning from macOS 26B8125
+- compile: refused, "no protected playback row (loud step, thermal ramp) is on record for this speaker yet, so it stays muted"
+- microphone: 3 microphones, 48000 Hz, compiled
+
+No sound was played.
+
+## Built-in display
+
+- Picture clean, no flicker or odd colors seen.
+- `brightnessctl` moves the backlight from 50 to 1000 of 1000, and the screen gets visibly brighter.
+- Not confirmed yet: dimming back down.
+- Brightness keys send codes 224 and 225 but do nothing in the text console. To retest with a desktop.
+
+## Keyboard
+
+`showkey` codes, all as expected:
+
+- F1 to F12: 224, 225, 120, 217, 248, 591, 165, 164, 163, 113, 114, 115
+- Fn + F1 to F12: 59 to 68, 87, 88
+- Left Shift 42, right Shift 54, Fn 464, left Control 29, left Option 56, left Command 125, right Command 126, right Option 100
+
+Trackpad: see Hyprland below.
+
+## Restart and boot menu
+
+- `sudo reboot` restarts and Linux starts by itself.
+- The GRUB menu is hidden by default. Esc on the built-in keyboard opens it, and Enter starts Linux.
+- Arrow keys on the built-in keyboard: up, down, left and right move the cursor in the GRUB editor (`e`). The menu has only one entry, so moving between entries could not be tried.
+- `sudo poweroff` turns the Mac off. The MagSafe light goes off briefly while it powers off.
+- Menu entry and arrow keys were tried after a full power off, Enter after a restart.
+
+## Wi-Fi
+
+- Downloaded 1.27 GB over Wi-Fi at about 19 MB/s. It finished, with no stall reported.
+- Link: RX 960.8 Mbit/s, TX 720.6 Mbit/s, 80 MHz, HE-MCS 7, HE-NSS 2 (Wi-Fi 6).
+- 6 GHz and Wi-Fi 7: not tested.
+
+## Internal storage
+
+- Copied the 1.27 GB file and compared both copies with `cmp`: identical.
+- Throughput, TRIM and flush across sleep: not tested.
+
+## Battery and MagSafe
+
+- On the MagSafe charger: `Charging`, 88. Unplugged: `Discharging`. Plugged back in: `Charging`.
+- MagSafe light: amber while charging. Green when full: not checked yet.
+- Charge limit: not tested.
+- USB-C charging: not tested.
+
+## Sleep
+
+Charger connected, no desktop. Default sleep mode: `deep`. Output of the two timed runs: [s2idle](20261229-arch-minimal-sleep-s2idle.txt), [deep](20261229-arch-minimal-sleep-deep.txt).
+
+- `aurora-diag suite sleep --sleep` (s2idle): woke by itself, all checks pass. Wi-Fi afterwards: 3 of 3 pings, 0% loss.
+- `aurora-diag suite sleep --sleep --sleep-mode deep`: woke by itself, all checks pass. Wi-Fi afterwards: 3 of 3 pings, 0% loss.
+- Lid closed for about 30 seconds, then opened: the screen came back by itself. `/sys/power/suspend_stats/success` read 3, so the lid did put it to sleep (deep, the default). Keyboard and Wi-Fi worked afterwards.
+- Sound after waking: not tested yet.
+
+## Keyboard backlight
+
+- `brightnessctl -d '*kbd*' set 0%` turns it dark, `set 100%` makes it bright.
+- Touching the trackpad turns the backlight back on.
+
+## External display
+
+One 2560x1440 monitor over USB-C, text console only, MagSafe connected.
+
+- Picture on all three USB-C ports (right, and both left ones), next to the built-in screen (`eDP-1`). On the right port it is `card1-DP-3`.
+- Unplugged and plugged back in on the right port: the picture comes back and the built-in screen keeps working.
+- `modes` lists 2560x1440 three times.
+- In the text console the last lines run off the bottom of the monitor. The built-in screen shows them. To recheck with a desktop.
+- HDMI, refresh rates and sound over the monitor: not tested yet.
+
+## Headphone jack
+
+PipeWire 1.6.12, wired headphones in the 3.5 mm jack, text console.
+
+- Plug noticed: "External Headphones" is listed as its own output and is the default, apart from "MacBook Pro Speakers".
+- `speaker-test -D pipewire -c 2 -t wav -l 1`: "Front Left" and "Front Right" heard, good sound at 10% volume. No side problem reported.
+- Sometimes a very faint crackle, only right as playback starts. The same file played twice can have it once and not the other time, so it is not in the file. Possibly the output waking up; not confirmed.
+- Headphones moved from the jack to a USB-C converter: sound switched to the converter by itself. Switching back to the speakers was not tested.
+
+## Microphones
+
+- Recorded speech with `pw-record` from the default source (`sgv2.mic.k116`, built-in microphones) and played it back over the jack: voice heard.
+- The recording is quiet: 30% playback volume was comfortable, against 10% for the test voice.
+- Recording level not measured.
+
+## USB-C devices
+
+- USB-C to 3.5 mm headphone converter ("KT USB Audio") in the left port next to MagSafe: found, and became the default output by itself.
+- The test voice plays through it, and its volume control works.
+- Storage drives, USB 3 speeds, the other two ports and both plug directions: not tested.
+
+## Hyprland
+
+Installed after everything above, from the Arch Linux ARM repository, with its default configuration. Version still to be added.
+
+- `start-hyprland` starts the desktop from the text login. The terminal opens with Command + Q.
+- Trackpad: two-finger scrolling works, and it feels good in use.
+- Two-finger click, Force Touch, brightness keys, notch area and refresh rates: not confirmed yet.
