@@ -178,5 +178,7 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
   - The kernel's own indicator is off by default here: `capture_privacy: mode 0 (off: desktops show their own indicator)`. `capture_privacy_indicator` reads `none` for both `card1-eDP-1` and `video0` (read after the capture).
   - Hyprland's default setup showed no indicator of its own, so nothing on the Mac showed that the camera was on.
   - With the kernel's indicator switched on (`capture_privacy` mode raised to 1 at runtime, style `auto`): a green outline appeared around the camera housing while the camera ran. 450 frames in 15 seconds, 30 fps, no kernel errors. Both `capture_privacy_indicator` files read `kernel`, and `uncovered` stayed 0.
-  - Not confirmed yet: that the outline goes away when the camera stops. Not tried: the `dot` style, microphones, and GNOME.
+  - The outline went away when the camera stopped.
+  - With the style set to `dot`: a green dot to the right of the camera housing while the camera ran (360 frames in 12 seconds, 30 fps), and a red dot while the built-in microphones were recording. Each went away when its recording stopped. No kernel errors, `uncovered` stayed 0.
+  - Not checked: the recorded sound itself with the indicator on. Not tried: camera and microphones together, a restart with the setting made permanent, and GNOME.
 - Center Stage and full-resolution modes: not tested.
