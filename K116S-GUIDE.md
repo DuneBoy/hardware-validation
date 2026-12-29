@@ -100,6 +100,36 @@ The evidence is one Markdown file, such as `evidence/k116s/YYYYMMDD-arch-minimal
 - Ask before pushing, opening an issue or a pull request, or posting a comment.
 - Work on the branch `k116s-results`. This guide is its own commit, titled `TEMP: k116s guide, drop before PR`. Before the pull request, drop that commit with a rebase onto `upstream/main` so neither the file nor the commit reaches Aurora.
 
+## Handoff to Claude Code on the Mac (29 December 2026)
+
+You are running on the `k116s` itself. The session on the other computer did sections 1 and 2 and most of the tests that need no desktop. Read this whole file, then `evidence/k116s/20261229-arch-minimal.md`: it is the draft with every result so far. "You can't see the Mac" above no longer applies: run the commands yourself, but ask the person about anything seen, heard or felt.
+
+**State**
+- Arch Linux ARM Minimal, kernel `7.4.0-aurora27`, Aura Stage 2 `1.0.0b23.2-2-gf9939cd4`. Check both again before recording; an update changes them, and results belong to the versions they were tested on.
+- Hyprland was installed after the default-install tests. Keep desktop results in the Hyprland section.
+- `status/k116s.yml` has not been updated. Nothing was posted to Aurora.
+
+**Rules that caught us out**
+- Speakers: `aurora-speaker-upgrade --check` refused, because no protected playback test is on record for AID50. Don't run it without `--check`, don't unmute the speakers, and don't play to ALSA card `AppleK116` directly. Play only to the headphones or a USB or monitor output, at 10% first.
+- HDR on the built-in display: leave it off. It can turn the picture white.
+- Don't restart many times in a row, and never reinstall macOS if a screen says so.
+- Don't change boot options, the kernel or the device tree without asking.
+
+**Known causes**
+- `perf-pmu` and the touchscreen are switched off for this board in `t6050-k116s.dts`.
+- `sme` is hidden by default on this type of chip (linux#6008).
+- `smc`: sensor `TNSz` reads 1024 C. The other readings are normal.
+
+**Still to do**
+1. Hyprland version, `hyprctl monitors`, notch area, two-finger click, Force Touch, brightness keys.
+2. Refresh rates and adaptive sync on the built-in screen, then the 2560x1440 USB-C monitor.
+3. Camera, privacy light, Center Stage (needs `aurora-camera-denoise-framing`), Touch ID, Bluetooth, NFC.
+4. Video decode and encode, AV1, JPEG, ProRes, scaler, Neural Engine, with real jobs. GPU load, ray tracing and mesh shaders, CPU speeds and fans under load.
+5. Light and motion sensors, power modes, charge limit, MagSafe light turning green, USB-C charging, sound after sleep, switching the startup disk to macOS and back.
+6. Geekbench 6, on the charger after 2 idle minutes. It uploads its result publicly, so ask first.
+7. No gear for now: SD card, USB drive, HDMI cable, Thunderbolt devices.
+8. Then draft the issues for the speakers, touchscreen, `perf-pmu` and `TNSz`, fill in `status/k116s.yml` with `tools/hv`, and show both before posting or pushing.
+
 ## All 80 tests
 
 "Tool" means `aurora-diag suite` covers it. "Tool + you" means it also needs trying by hand.
