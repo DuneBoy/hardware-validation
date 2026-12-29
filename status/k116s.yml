@@ -212,6 +212,15 @@ features:
     note: 1.27 GB file copied and compared, identical. Throughput, TRIM and flush
       across sleep not tested
     state: partial
+  perf-pmu:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    issue: https://github.com/aurora-silicon/linux/issues/9106
+    kernel: ec75a78e4884
+    note: cpu_pmu is disabled in t6050-k116s.dts until it has been tried on this Mac
+    state: broken
   power-profiles:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -285,6 +294,7 @@ features:
     by: DuneBoy
     date: '2026-12-29'
     evidence: evidence/k116s/20261229-arch-minimal.md
+    issue: https://github.com/aurora-silicon/linux/issues/9107
     kernel: ec75a78e4884
     note: TNSz reads 1024 C, the other sensors look normal. Fans work, but from a
       standstill they first turn about 10 s into full load, with the chip already
@@ -317,6 +327,15 @@ features:
     note: Enrol, match, no-match, sudo, and match after deep sleep work. Screen unlock
       not tested
     state: partial
+  touchscreen:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-arch-minimal.md
+    issue: https://github.com/aurora-silicon/linux/issues/9105
+    kernel: ec75a78e4884
+    note: The kiwi node is disabled in t6050-k116s.dts, so no touch device appears
+    state: broken
   usb:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
