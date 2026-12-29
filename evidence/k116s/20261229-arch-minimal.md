@@ -158,7 +158,7 @@ Run under Hyprland with `ffmpeg` and `v4l2-ctl`, on battery. Source: ffmpeg's `t
 | ProRes decoder | the same 150 frames | PSNR against software decoding: 83.4 dB |
 | Scaler | 1 frame, NV12, 1920x1080 to 1280x720 | Picture correct. PSNR against ffmpeg's software scaler, which filters differently: 41.3 dB |
 
-AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1`.
+AV1, tested later the same way with a clip made by `libaom-av1` (1920x1080, 150 frames, 8-bit): the hardware decoder's output through VA-API has the same MD5 as software decoding, 0 decode errors. 10-bit and film grain were not tested.
 
 ## Power modes
 
