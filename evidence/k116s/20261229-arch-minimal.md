@@ -194,7 +194,8 @@ AV1, tested later the same way with a clip made by `libaom-av1` (1920x1080, 150 
 - `fprintd-enroll` without `sudo` was refused with `PermissionDenied`. It needs a password, and this Hyprland setup has no polkit agent to ask for it. Not a sensor fault.
 - `sudo`, as set up by Aurora: the enrolled finger is accepted without a password. A different finger is refused three times, then it asks for the password.
 - `fprintd-enroll` gives no hint to move the finger between touches, so it is easy to enroll only the middle of the fingertip.
-- Unlocking the screen, login, and use after sleep: not tested yet.
+- After deep sleep under Hyprland: `fprintd-verify` still gives `verify-match` with the enrolled finger.
+- Unlocking the screen and login: not tested yet.
 
 ## Light and motion sensors
 
