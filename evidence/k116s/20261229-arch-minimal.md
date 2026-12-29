@@ -219,7 +219,21 @@ Under Hyprland, on the MagSafe charger, balanced power mode, fans on automatic. 
 
 - The fans still read 0 at 98 C on the die, although the `macsmc_fans` thermal zone lists trip points from 65 to 92 C. The kernel then logged `fan guard: guard temperature reached, every fan at its maximum until below 90000 mC`, and released it at 72 C. Longer full load was not tested.
 - Heard: silent, then suddenly very loud ("a jet engine").
-- Settings read afterwards: `macsmc_fans` is enabled with the `step_wise` governor and ten fan steps, one per trip point from 65 to 92 C. By those numbers the fans should have been turning well before 98 C. In the GPU run below they also read 0 with the die at 67 C. Whether the zone asked for fan speed during the load was not logged, so the cause is not known.
+- Settings read afterwards: `macsmc_fans` is enabled with the `step_wise` governor and ten fan steps, one per trip point from 65 to 92 C.
+- Second all-core run, logged about twice a second from a cool start (46 C) with the fans stopped. It was cut off after 7.3 seconds, at 98 C on the hottest sensor:
+
+| Time | Hottest sensor | SoC die | `macsmc_fans` zone | Fan 1 target (rpm) | Fan 1, fan 2 (rpm) |
+|---|---|---|---|---|---|
+| 1.9 s | 80.0 C | 64.8 C | 52.4 C | 0 | 0, 0 |
+| 3.4 s | 87.6 C | 80.0 C | 67.4 C | 0 | 0, 0 |
+| 5.3 s | 94.3 C | 91.4 C | 84.1 C | 1350 | 0, 0 |
+| 7.3 s, load stopped | 98.0 C | 96.2 C | 96.2 C | 3025 | 0, 0 |
+| 9.2 s | 81.7 C | 81.7 C | 81.7 C | 5191 | 0, 0 |
+| 10.2 s | 65.9 C | 65.9 C | 65.9 C | 5118 | 1515, 1513 |
+| 11.2 s | 59.5 C | 59.5 C | 59.5 C | 4858 | 5152, 5947 |
+
+- So the fan control works, but slower than the chip heats up. The zone temperature trails the die by up to about 15 C, the first fan request came about 2 seconds after the zone passed 65 C, and the fans read 0 for about another 5 seconds after that. The fan guard was not triggered in this run.
+- Afterwards the fans slowed down step by step. Still not tested: load lasting minutes, and load starting with the fans already turning.
 - Possibly related: [linux#8029](https://github.com/aurora-silicon/linux/pull/8029) (open draft) compares the kernel and firmware fan curves on the K114s, with peaks of 105 C under full load both ways.
 - After the load stopped, the die was back at about 50 C within about a minute, and the fans slowed down by themselves.
 - GPU (`ffmpeg` with `nlmeans_vulkan` on "Apple M5 Pro (G17S B1)", 18 seconds): 99% busy at 1620 MHz, falling to 1470 MHz by the end. 660 frames without errors, up to 67.5 C, about 52 W total system power, fans at 0. No GPU errors in the kernel log. The picture was not checked, and no 3D program was run.
