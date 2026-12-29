@@ -201,3 +201,22 @@ Read from `/sys/bus/iio` under Hyprland:
 - `aurora-display-light` was running. The backlight stayed at 311 while the sensor was covered, then slid down to 287 over the seconds after it was uncovered. Automatic brightness was not tested further.
 - Accelerometer and gyroscope, while tilting the Mac left, right, forward and back: all three axes of both followed. Accelerometer X -4.0 to 4.8, Y -11.8 to -4.6, Z -7.8 to 8.0 m/s². Gyroscope X -4.0 to 3.0, Y -1.0 to 1.3, Z -2.0 to 1.0 rad/s.
 - Lid angle: `aurora-diag status` lists none. The lid switch works, see Sleep.
+
+## Processor and graphics under load
+
+Under Hyprland, on the MagSafe charger, balanced power mode, fans on automatic. Temperatures leave out the faulty `TNSz` reading. The test was set to stop at 105 C.
+
+- One busy core in each cluster: cpu0 and cpu6 reached 4.38 GHz, cpu12 reached 4.608 GHz. Each is the maximum that `cpufreq` lists.
+- All 18 cores (`openssl speed`, AES-256-GCM):
+
+| Time | Hottest sensor | SoC die | Fans (rpm) | Clocks (GHz) | Total system power |
+|---|---|---|---|---|---|
+| start | 71.8 C | 63.1 C | 0, 0 | 4.38, 4.38, 4.61 | 18 W |
+| 5 s | 90.6 C | 87.3 C | 0, 0 | 4.38, 4.38, 4.61 | 99 W |
+| 9 s | 99.1 C | 98.1 C | 0, 0 | 4.38, 4.38, 4.61 | 110 W |
+| 13 s | 103.6 C | 102.0 C | 5979, 6369 | 4.31, 4.31, 4.51 | 112 W |
+| under 24 s | 106.4 C (`TVDP`) | not logged | not logged | not logged | stopped by the test |
+
+- The fans still read 0 at 98 C on the die, although the `macsmc_fans` thermal zone lists trip points from 65 to 92 C. The kernel then logged `fan guard: guard temperature reached, every fan at its maximum until below 90000 mC`, and released it at 72 C. Why the fans started late was not found out. Longer full load was not tested.
+- After the load stopped, the die was back at about 50 C within about a minute, and the fans slowed down by themselves.
+- GPU (`ffmpeg` with `nlmeans_vulkan` on "Apple M5 Pro (G17S B1)", 18 seconds): 99% busy at 1620 MHz, falling to 1470 MHz by the end. 660 frames without errors, up to 67.5 C, about 52 W total system power, fans at 0. No GPU errors in the kernel log. The picture was not checked, and no 3D program was run.
