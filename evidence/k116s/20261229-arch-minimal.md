@@ -136,3 +136,23 @@ Installed after everything above, from the Arch Linux ARM repository, with its d
 - `hyprctl monitors`: `eDP-1` at 3472x2266, 120 Hz, scale 2. Adaptive sync is reported as supported and is off. It also lists 60, 59.94, 50, 48 and 47.95 Hz at this resolution; none of them tried yet.
 - Notch area: `hyprctl monitors` shows 125 reserved at the top of the screen, with no bar running. Not confirmed by eye yet.
 - Two-finger click, Force Touch, full-screen apps around the notch, and switching refresh rates: not confirmed yet.
+
+## Video, JPEG, ProRes and scaler
+
+Run under Hyprland with `ffmpeg` and `v4l2-ctl`, on battery. Source: ffmpeg's `testsrc2` pattern, 1920x1080, 30 fps, 150 frames, no sound. Short synthetic clips only; no real footage, long playback, 4K or 10-bit H.264/HEVC/VP9.
+
+| Block | Job | Result |
+|---|---|---|
+| Decoder (`avd`, through VA-API) | H.264, HEVC and VP9, 150 frames each | MD5 of all decoded frames is identical to software decoding, 0 decode errors |
+| Encoder (`apple-ave`) | H.264 and HEVC at 8 Mbit/s | 150 of 150 frames, about 7 times real time. PSNR against the source: 44.9 dB and 45.9 dB |
+| JPEG encoder | 150 frames | PSNR against the source: 42.1 dB |
+| JPEG decoder | 1 frame | PSNR against software decoding: 77.0 dB |
+| ProRes encoder | 150 frames, 4:2:2, Standard profile | PSNR against the source: 50.1 dB |
+| ProRes decoder | the same 150 frames | PSNR against software decoding: 83.4 dB |
+| Scaler | 1 frame, NV12, 1920x1080 to 1280x720 | Picture correct. PSNR against ffmpeg's software scaler, which filters differently: 41.3 dB |
+
+AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1`.
+
+## Power modes
+
+`powerprofilesctl` switches to power-saver, performance and back to balanced, and reads back the mode set each time. The effect on speed or power draw was not measured.
