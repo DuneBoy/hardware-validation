@@ -90,7 +90,8 @@ Charger connected, no desktop. Default sleep mode: `deep`. Output of the two tim
 - `aurora-diag suite sleep --sleep` (s2idle): woke by itself, all checks pass. Wi-Fi afterwards: 3 of 3 pings, 0% loss.
 - `aurora-diag suite sleep --sleep --sleep-mode deep`: woke by itself, all checks pass. Wi-Fi afterwards: 3 of 3 pings, 0% loss.
 - Lid closed for about 30 seconds, then opened: the screen came back by itself. `/sys/power/suspend_stats/success` read 3, so the lid did put it to sleep (deep, the default). Keyboard and Wi-Fi worked afterwards.
-- Sound after waking: not tested yet.
+- Later, under Hyprland with AirPods connected and no external display: lid closed for 32 seconds (`PM: suspend entry (deep)` to `suspend exit`, 0 failures). On opening it, the screen came back by itself at 120 Hz, the keyboard and trackpad worked, and Wi-Fi was connected with no packet loss in a short ping.
+- Sound after waking: the AirPods reconnected by themselves, and the left and right voice test at 10% was clear and on the correct sides. The headphone jack after waking: not tested yet.
 
 ## Keyboard backlight
 
@@ -244,7 +245,8 @@ Under Hyprland, on the MagSafe charger, balanced power mode, fans on automatic. 
 
 - AirPods Pro 3: found by a 12-second scan, paired and connected with `bluetoothctl` at the first try. They became the default sound output and microphone in PipeWire by themselves.
 - Playback at 10% volume over A2DP with the AAC codec: "Front Left" heard in the left ear and "Front Right" in the right, at the loudness expected for 10%. No problem reported. A few seconds only.
-- Their microphone, longer playback, range, and reconnecting after sleep or a restart: not tested yet.
+- After deep sleep they reconnected by themselves and played correctly, see Sleep.
+- Their microphone, longer playback, range, and reconnecting after a restart: not tested yet.
 
 ## External display in Hyprland
 
