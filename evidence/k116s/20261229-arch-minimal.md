@@ -118,7 +118,8 @@ PipeWire 1.6.12, wired headphones in the 3.5 mm jack, text console.
 
 - Recorded speech with `pw-record` from the default source (`sgv2.mic.k116`, built-in microphones) and played it back over the jack: voice heard.
 - The recording is quiet: 30% playback volume was comfortable, against 10% for the test voice.
-- Recording level not measured.
+- Recording level measured later under Hyprland, 5.5 seconds of normal speech at default settings: peak -22.8 dBFS, loudest 0.1 seconds -31.2 dBFS RMS. This matches the quiet recording above.
+- That recording was made with the kernel's privacy indicator switched on, so the microphones do deliver sound with it.
 
 ## USB-C devices
 
@@ -180,7 +181,7 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
   - With the kernel's indicator switched on (`capture_privacy` mode raised to 1 at runtime, style `auto`): a green outline appeared around the camera housing while the camera ran. 450 frames in 15 seconds, 30 fps, no kernel errors. Both `capture_privacy_indicator` files read `kernel`, and `uncovered` stayed 0.
   - The outline went away when the camera stopped.
   - With the style set to `dot`: a green dot to the right of the camera housing while the camera ran (360 frames in 12 seconds, 30 fps), and a red dot while the built-in microphones were recording. Each went away when its recording stopped. No kernel errors, `uncovered` stayed 0.
-  - Not checked: the recorded sound itself with the indicator on. Not tried: camera and microphones together, a restart with the setting made permanent, and GNOME.
+  - Not tried: camera and microphones together, a restart with the setting made permanent, and GNOME.
 - Center Stage and full-resolution modes: not tested.
 
 ## Touch ID
@@ -191,3 +192,12 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
 - `sudo`, as set up by Aurora: the enrolled finger is accepted without a password. A different finger is refused three times, then it asks for the password.
 - `fprintd-enroll` gives no hint to move the finger between touches, so it is easy to enroll only the middle of the fingertip.
 - Unlocking the screen, login, and use after sleep: not tested yet.
+
+## Light and motion sensors
+
+Read from `/sys/bus/iio` under Hyprland:
+
+- Light sensor: about 366 lux in the room, down to 29 lux with a hand over the camera area, and back above 350 lux when uncovered.
+- `aurora-display-light` was running. The backlight stayed at 311 while the sensor was covered, then slid down to 287 over the seconds after it was uncovered. Automatic brightness was not tested further.
+- Accelerometer and gyroscope, while tilting the Mac left, right, forward and back: all three axes of both followed. Accelerometer X -4.0 to 4.8, Y -11.8 to -4.6, Z -7.8 to 8.0 m/s². Gyroscope X -4.0 to 3.0, Y -1.0 to 1.3, Z -2.0 to 1.0 rad/s.
+- Lid angle: `aurora-diag status` lists none. The lid switch works, see Sleep.
