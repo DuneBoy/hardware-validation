@@ -162,3 +162,16 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
 ## Power modes
 
 `powerprofilesctl` switches to power-saver, performance and back to balanced, and reads back the mode set each time. The effect on speed or power draw was not measured.
+
+## Adaptive sync on the built-in display
+
+- Hyprland's `misc.vrr = 1`, then a silent full-screen clip for 40 seconds: dark background with a moving bar at 24, 40, 60 and 120 fps, then uneven frame times.
+- `hyprctl monitors` showed `vrr: true` throughout and `false` after switching it off. No kernel messages. The panel's real refresh rate was not measured.
+- What it looked like on the screen: not confirmed yet.
+
+## Camera
+
+- `/dev/video0` (`apple-isp`), 1920x1080 NV12 at a requested 30 fps, 15 seconds through `ffmpeg`. The capture finished with no errors in the kernel log. Dropped frames were not counted.
+- One still from it was checked: right way up, natural colors, face well exposed in indoor light. A lamp in the frame was blown out, and fine detail was a little soft. The still was deleted.
+- Privacy light: not confirmed yet.
+- Center Stage and full-resolution modes: not tested.
