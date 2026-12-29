@@ -102,7 +102,7 @@ One 2560x1440 monitor over USB-C, text console only, MagSafe connected.
 - Picture on all three USB-C ports (right, and both left ones), next to the built-in screen (`eDP-1`). On the right port it is `card1-DP-3`.
 - Unplugged and plugged back in on the right port: the picture comes back and the built-in screen keeps working.
 - `modes` lists 2560x1440 three times.
-- In the text console the last lines run off the bottom of the monitor. The built-in screen shows them. To recheck with a desktop.
+- In the text console the last lines run off the bottom of the monitor. The built-in screen shows them. In Hyprland nothing is cut off, see below.
 - HDMI, refresh rates and sound over the monitor: not tested yet.
 
 ## Headphone jack
@@ -243,3 +243,15 @@ Under Hyprland, on the MagSafe charger, balanced power mode, fans on automatic. 
 - AirPods Pro 3: found by a 12-second scan, paired and connected with `bluetoothctl` at the first try. They became the default sound output and microphone in PipeWire by themselves.
 - Playback at 10% volume over A2DP with the AAC codec: "Front Left" heard in the left ear and "Front Right" in the right, at the loudness expected for 10%. No problem reported. A few seconds only.
 - Their microphone, longer playback, range, and reconnecting after sleep or a restart: not tested yet.
+
+## External display in Hyprland
+
+Under Hyprland 0.57.2: a Dell AW2725DF over USB-C (`DP-3`), MagSafe connected.
+
+- Hot-plugged: the picture appears by itself at 2560x1440 and 239.97 Hz, scale 1. The built-in screen stays on at 120 Hz. Nothing is cut off at the edges.
+- **The pointer is invisible on the external display with Hyprland's default setting.** It does move there, but nothing is drawn. It is visible on the built-in screen.
+  - Default: `cursor.no_hardware_cursors = 2` (auto), and `hyprctl monitors` shows `hardwareCursorsInUse: true` for both screens. The log shows the cursor buffers being imported without an error, and no cursor message in the kernel log.
+  - With `cursor.no_hardware_cursors = 1`, so that Hyprland draws the pointer into the picture: visible and smooth on both screens, no flicker or trails.
+  - This points to the hardware cursor on the external output. Not tried: other ports, HDMI, other refresh rates or other desktops, so it is not known whether the driver or Hyprland is at fault.
+- The kernel logged `IOMFB updateFrequencies EDT ERROR: getClockFrequency(0) (0) < videoClock 528375008! Giving up` from the external display's DCP when it was plugged in. The picture was fine.
+- Other refresh rates, adaptive sync, HDR and sound on this display: not tested yet.
