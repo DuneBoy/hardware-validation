@@ -177,5 +177,6 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
   - The PROLED MacBook Pros (K114/K116) have no camera light; the indicator is drawn on the screen ([linux#5295](https://github.com/aurora-silicon/linux/pull/5295)).
   - The kernel's own indicator is off by default here: `capture_privacy: mode 0 (off: desktops show their own indicator)`. `capture_privacy_indicator` reads `none` for both `card1-eDP-1` and `video0` (read after the capture).
   - Hyprland's default setup showed no indicator of its own, so nothing on the Mac showed that the camera was on.
-  - Not tried: `capture_privacy.mode=1`, which turns the kernel's indicator on, and GNOME.
+  - With the kernel's indicator switched on (`capture_privacy` mode raised to 1 at runtime, style `auto`): a green outline appeared around the camera housing while the camera ran. 450 frames in 15 seconds, 30 fps, no kernel errors. Both `capture_privacy_indicator` files read `kernel`, and `uncovered` stayed 0.
+  - Not confirmed yet: that the outline goes away when the camera stops. Not tried: the `dot` style, microphones, and GNOME.
 - Center Stage and full-resolution modes: not tested.
