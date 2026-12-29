@@ -167,11 +167,15 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
 
 - Hyprland's `misc.vrr = 1`, then a silent full-screen clip for 40 seconds: dark background with a moving bar at 24, 40, 60 and 120 fps, then uneven frame times.
 - `hyprctl monitors` showed `vrr: true` throughout and `false` after switching it off. No kernel messages. The panel's real refresh rate was not measured.
-- What it looked like on the screen: not confirmed yet.
+- No flicker or brightness pulsing noticed, and nothing flashed or went black when the clip opened or closed.
 
 ## Camera
 
 - `/dev/video0` (`apple-isp`), 1920x1080 NV12 at a requested 30 fps, 15 seconds through `ffmpeg`. The capture finished with no errors in the kernel log. Dropped frames were not counted.
 - One still from it was checked: right way up, natural colors, face well exposed in indoor light. A lamp in the frame was blown out, and fine detail was a little soft. The still was deleted.
-- Privacy light: not confirmed yet.
+- Privacy indicator: none seen while the camera was recording, under Hyprland with default settings.
+  - The PROLED MacBook Pros (K114/K116) have no camera light; the indicator is drawn on the screen ([linux#5295](https://github.com/aurora-silicon/linux/pull/5295)).
+  - The kernel's own indicator is off by default here: `capture_privacy: mode 0 (off: desktops show their own indicator)`. `capture_privacy_indicator` reads `none` for both `card1-eDP-1` and `video0` (read after the capture).
+  - Hyprland's default setup showed no indicator of its own, so nothing on the Mac showed that the camera was on.
+  - Not tried: `capture_privacy.mode=1`, which turns the kernel's indicator on, and GNOME.
 - Center Stage and full-resolution modes: not tested.
