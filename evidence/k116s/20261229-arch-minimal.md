@@ -188,4 +188,6 @@ AV1 was not tested: this ffmpeg build could not make a test clip with `libsvtav1
 - `sudo fprintd-enroll` with the right index finger: 6 stages passed, then `enroll-completed`.
 - `fprintd-verify`, run as the normal user: `verify-match` with the enrolled finger, `verify-no-match` with a different finger.
 - `fprintd-enroll` without `sudo` was refused with `PermissionDenied`. It needs a password, and this Hyprland setup has no polkit agent to ask for it. Not a sensor fault.
-- Using it for `sudo`, login or unlocking, and after sleep: not tested yet.
+- `sudo`, as set up by Aurora: the enrolled finger is accepted without a password. A different finger is refused three times, then it asks for the password.
+- `fprintd-enroll` gives no hint to move the finger between touches, so it is easy to enroll only the middle of the fingertip.
+- Unlocking the screen, login, and use after sleep: not tested yet.
