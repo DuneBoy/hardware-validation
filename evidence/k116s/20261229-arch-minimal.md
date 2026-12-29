@@ -237,3 +237,8 @@ Under Hyprland, on the MagSafe charger, balanced power mode, fans on automatic. 
 - Possibly related: [linux#8029](https://github.com/aurora-silicon/linux/pull/8029) (open draft) compares the kernel and firmware fan curves on the K114s, with peaks of 105 C under full load both ways.
 - After the load stopped, the die was back at about 50 C within about a minute, and the fans slowed down by themselves.
 - GPU (`ffmpeg` with `nlmeans_vulkan` on "Apple M5 Pro (G17S B1)", 18 seconds): 99% busy at 1620 MHz, falling to 1470 MHz by the end. 660 frames without errors, up to 67.5 C, about 52 W total system power, fans at 0. No GPU errors in the kernel log. The picture was not checked, and no 3D program was run.
+
+## Bluetooth
+
+- AirPods Pro 3: found by a 12-second scan, paired and connected with `bluetoothctl` at the first try. They became the default sound output and microphone in PipeWire by themselves.
+- Playback, their microphone, range, and reconnecting after sleep or a restart: not tested yet.
