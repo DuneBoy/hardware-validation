@@ -43,7 +43,7 @@ No sound was played.
 - Picture clean, no flicker or odd colors seen.
 - `brightnessctl` moves the backlight from 50 to 1000 of 1000, and the screen gets visibly brighter.
 - Not confirmed yet: dimming back down.
-- Brightness keys send codes 224 and 225 but do nothing in the text console. To retest with a desktop.
+- Brightness keys send codes 224 and 225 but do nothing in the text console. They work in Hyprland, see below.
 
 ## Keyboard
 
@@ -128,8 +128,11 @@ PipeWire 1.6.12, wired headphones in the 3.5 mm jack, text console.
 
 ## Hyprland
 
-Installed after everything above, from the Arch Linux ARM repository, with its default configuration. Version still to be added.
+Installed after everything above, from the Arch Linux ARM repository, with its default configuration. Version 0.57.2 (package `hyprland 0.57.2-6`), same kernel and Aura as above.
 
 - `start-hyprland` starts the desktop from the text login. The terminal opens with Command + Q.
 - Trackpad: two-finger scrolling works, and it feels good in use.
-- Two-finger click, Force Touch, brightness keys, notch area and refresh rates: not confirmed yet.
+- Brightness keys work. The default configuration binds them to `brightnessctl`. The whole range from lowest to highest was not checked separately.
+- `hyprctl monitors`: `eDP-1` at 3472x2266, 120 Hz, scale 2. Adaptive sync is reported as supported and is off. It also lists 60, 59.94, 50, 48 and 47.95 Hz at this resolution; none of them tried yet.
+- Notch area: `hyprctl monitors` shows 125 reserved at the top of the screen, with no bar running. Not confirmed by eye yet.
+- Two-finger click, Force Touch, full-screen apps around the notch, and switching refresh rates: not confirmed yet.
