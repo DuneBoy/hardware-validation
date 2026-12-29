@@ -80,7 +80,8 @@ Trackpad: see Hyprland below.
 - MagSafe light: amber while charging, green while the charge limit held charging off at 94%, and amber again after the limit went back to 100. With the limit at 100 it turned green by itself at the end of charging; the battery then read 100%, `Charging`.
 - Charge limit, tested later under Hyprland: with the battery at 94% and charging, `charge_control_end_threshold` was set to 80. Charging stopped: `Not charging` at 0 mA over 30 seconds, still on the charger. The start threshold moved to 75 by itself. The battery was above the limit already, so stopping at 80 on the way up, and holding it over a restart, were not tested.
 - Unplugging MagSafe with the external display connected: both screens stayed on without flicker. The display (Dell AW2725DF) did not power the Mac; the battery discharged at about 0.6 A.
-- USB-C charging: a USB-C charger was recognized at 20 V and 2.25 A, 45 W (`tps6598x-source-psy-1-0c`, USB Power Delivery). The battery was full, so it read `Full` at 0 mA and the Mac ran from the charger. Charging a battery that is not full this way, the other two ports, and powering a phone from the Mac: not tested yet.
+- USB-C charging: a USB-C charger was recognized at 20 V and 2.25 A, 45 W in the left port next to MagSafe (`tps6598x-source-psy-1-0c`, USB Power Delivery). The battery was full, so it read `Full` at 0 mA and the Mac ran from the charger. Charging a battery that is not full this way, the right port, and powering a phone from the Mac: not tested yet.
+- The same charger in the other left port (`tps6598x-source-psy-1-0a`): also 20 V and 2.25 A, 45 W.
 
 ## Sleep
 
