@@ -254,11 +254,12 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-test-k116s-1.md
     issue: https://github.com/aurora-silicon/linux/issues/9106
-    kernel: ec75a78e4884
-    note: cpu_pmu is disabled in t6050-k116s.dts until it has been tried on this Mac
-    state: broken
+    kernel: 1e438e3950f1
+    note: Test build with linux#9117, not merged yet; 7.4.0-aurora27 has no CPU counters.
+      Counts on one core of each cluster, also after deep sleep
+    state: working
   power-profiles:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -332,12 +333,12 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-test-k116s-1.md
     issue: https://github.com/aurora-silicon/linux/issues/9107
-    kernel: ec75a78e4884
-    note: TNSz reads 1024 C, the other sensors look normal. Fans work, but from a
-      standstill they first turn about 10 s into full load, with the chip already
-      past 95 C
+    kernel: 1e438e3950f1
+    note: 'Test build with linux#9118, not merged yet: TNSz gives no data instead
+      of 1024 C. Fans work, but from a standstill they first turn about 10 s into
+      full load, with the chip already past 95 C (seen on 7.4.0-aurora27)'
     state: partial
   sme:
     aura: 1.0.0b23.2-2-gf9939cd4
@@ -379,11 +380,12 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-test-k116s-1.md
     issue: https://github.com/aurora-silicon/linux/issues/9105
-    kernel: ec75a78e4884
-    note: The kiwi node is disabled in t6050-k116s.dts, so no touch device appears
-    state: broken
+    kernel: 1e438e3950f1
+    note: Test build with linux#9116, not merged yet; 7.4.0-aurora27 has no touch.
+      Taps, drags, pinch and five fingers, also after deep sleep
+    state: working
   usb:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
