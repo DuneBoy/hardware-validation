@@ -72,6 +72,17 @@ features:
     kernel: ec75a78e4884
     note: 1920x1080 at 30 fps, picture checked
     state: working
+  center-stage:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-hdmi-usb-camera.md
+    issue: https://github.com/aurora-silicon/linux/issues/4398
+    kernel: ec75a78e4884
+    note: 'Framing package 0.1.0-18: automatic framing runs, but the tracking kept
+      cutting in and out. Fixed zoom 2.0 accepted. Camera node is 1920x1080 only,
+      no Desk View node'
+    state: partial
   cpu-info:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -132,7 +143,7 @@ features:
     kernel: ec75a78e4884
     note: 2560x1440 at 59.95 to 239.97 Hz over USB-C, hot-plug works on all three
       ports. In Hyprland 0.57.2 the pointer is invisible there unless cursor.no_hardware_cursors
-      = 1. HDMI not tested
+      = 1. HDMI is in the hdmi-out row
     state: partial
   gpu:
     aura: 1.0.0b23.2-2-gf9939cd4
@@ -162,6 +173,24 @@ features:
     note: 'Own Vulkan test against values worked out on the CPU: 65536 ray queries
       and 128 mesh shader triangles, 0 wrong. Ray tracing pipelines and the CTS not
       run'
+    state: working
+  hdcp:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-hdmi-usb-camera.md
+    kernel: ec75a78e4884
+    note: 'HDMI to an LG UltraGear: Type 0 enabled in 2.29 s, Type 1 in 0.82 s. Not
+      tested over USB-C'
+    state: working
+  hdmi-out:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-hdmi-usb-camera.md
+    kernel: ec75a78e4884
+    note: LG UltraGear, 1920x1080 at up to 143.98 Hz, 1280x1024 and 1280x720; two
+      unplug and replug cycles, picture back each time. 4K not testable on this display
     state: working
   headphones:
     aura: 1.0.0b23.2-2-gf9939cd4
@@ -419,11 +448,12 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-hdmi-usb-camera.md
     kernel: ec75a78e4884
-    note: A USB-C headphone converter works in one left port. No storage, USB 3 speed
-      or Thunderbolt test
-    state: partial
+    note: USB 3 drive at 5 Gbit/s on all three USB-C ports, 1 GB read twice with identical
+      hashes; a USB-C headphone converter also works. Writing, 10 Gbit/s and Thunderbolt
+      not tested
+    state: working
   usb-pd:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
