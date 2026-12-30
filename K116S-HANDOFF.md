@@ -14,7 +14,11 @@ Done in this round: lid, microphone, Touch ID, HDMI, HDCP, the USB drive and Cen
 
 Powering a phone: the Mac was the power source for all 30 seconds. The phone showed that it was charging.
 
-After that: wired headphones unplugging, one lid sleep with a file check, an SD card. The LG monitor has no speakers or headphone jack, so sound over HDMI needs another display. Then macOS and back, which needs the desktop again.
+Wired headphones: done, sound moves to the jack and back.
+
+**Now running: one lid close** (raw microphone silence, then deep sleep with a file check). The person closes the lid, waits about a minute, opens it and logs in. The MacBook session records the result when it is back. If it isn't back, the numbers are in the output of `lid_all.py` on the MacBook.
+
+Next: an SD card if there is one, then macOS and back, which needs the desktop. TRIM requests reach the drive, but only 22 MB so far, so TRIM isn't settled. The LG monitor has no speakers or headphone jack, so sound over HDMI needs another display.
 
 ## What the test kernel was for
 
@@ -73,6 +77,7 @@ Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 21:22 to 21:24: wired headphones plugged in and out twice, sound follows each time.
 - 29 December, 21:19 to 21:21: the MacBook's own power brick over USB-C holds on all three ports, 4 of 4 times.
 - 29 December, 21:08 to 21:17: several plug-ins of the small USB-C charger, right and left. Three held within 5 seconds; the others took 33 seconds or longer, or did not hold while measured. A phone on the other left port got power at the same time.
 - 29 December, 20:50 to 21:05: HDMI monitor up to 1080p at 144 Hz with two reconnects, both HDCP types, USB drive on all three ports. Center Stage tracking kept cutting in and out. The right USB-C port did not hold the charger.
