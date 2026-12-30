@@ -2,16 +2,16 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, 1:00, from the MacBook.
+Updated 30 December 2026, after the encoder test, from the MacBook.
 
-## Now: restart, then test the encoder fix
+## Now: decide what to do with the encoder fix
 
-A fix for [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) is written and built, but not tried on the encoder yet. Everything is on the MacBook only, in `~/code/ave-test` (built driver, scripts, `encoder-fix.patch`) and `~/code/aurora-linux` (branch `ave-h264-sps`). Nothing is posted.
+The MacBook's own fix for [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) works on the real encoder (30 December): 3 of 3 keyframes have SPS and PPS instead of 1 of 3, playback starts from each of them, the pictures are identical to the old driver's, and HEVC still decodes. Not posted.
 
-1. Restart normally into Aurora. The encoder driver can only be swapped before the encoder is first used, so no video recording or encoding before step 2.
-2. The person runs `sudo ~/code/ave-test/load.sh`. It must end with `OK`. Nothing is installed; the original driver returns on the next restart.
-3. `~/code/ave-test/test.sh` as the normal user. It must end with `ALL PASS`.
-4. A pull request needs the person's OK, a fork of `linux`, their own `Signed-off-by`, `**Tested:**` and `**Risk:**` lines, and no AI credits anywhere.
+- Somebody else opened [linux#9168](https://github.com/aurora-silicon/linux/pull/9168) for the same bug at 05:21 UTC on 30 December. It checks more fields and has KUnit tests, but has not run on hardware. A second pull request for the same bug is not useful.
+- #9168 has NOT been built or tested here. Its hardware row needs exactly its head (`dd27fe1f` when checked), and a restart before loading it, because this session's encoder has been used.
+- A comment with our results is drafted on the MacBook only. Posting it needs the person's OK.
+- Files, MacBook only: `~/code/ave-test`, and `~/code/aurora-linux` (branch `ave-h264-sps`). The test driver is loaded until the next restart.
 
 ## Also open: wait for reviews and a newer kernel
 
