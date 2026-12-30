@@ -240,12 +240,11 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-aurora27-lid-touchid.md
+    evidence: evidence/k116s/20261229-aurora27-lid-storage.md
     kernel: ec75a78e4884
-    note: Internal Mic Jack turns off and the processed microphone stream ends when
-      the lid closes; a new stream works after opening. Silence of the raw array was
-      not measured
-    state: partial
+    note: 'Lid closed: Internal Mic Jack turns off and all three raw microphones give
+      exact zeros, in a running and in a new stream. Sound is back after opening'
+    state: working
   mics:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -286,11 +285,12 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
+    evidence: evidence/k116s/20261229-aurora27-lid-storage.md
     kernel: ec75a78e4884
-    note: About 11 GB/s write and 13 GB/s read, 48 GB of random data read back correctly.
-      TRIM and flush across sleep not tested
-    state: partial
+    note: 'About 11 GB/s write and 13 GB/s read. 2 GB flushed right before a deep
+      sleep read back correctly after it. TRIM: 4.56 GB discarded, neighbouring files
+      unchanged'
+    state: working
   perf-pmu:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
