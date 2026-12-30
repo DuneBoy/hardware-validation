@@ -11,6 +11,7 @@ Back in Aurora. The startup disk test is finished: both restarts worked by thems
 - [hardware-validation#379](https://github.com/aurora-silicon/hardware-validation/pull/379): all results so far, from the branch `k116s-results-2` (no `TEMP` commits). New results go on this branch first, then into a new pull request or that one while it is open.
 - [linux#9157](https://github.com/aurora-silicon/linux/issues/9157): the small charger's loop
 - [linux#9158](https://github.com/aurora-silicon/linux/issues/9158): H.264 keyframes without SPS and PPS
+- [Question on speakerguardd#214](https://github.com/aurora-silicon/speakerguardd/issues/214#issuecomment-8208362243): is a K116s cleared for the loud speaker test, how to get past the mute for it, and when to stop. **Leave the mute alone until Aurora answers and the person agrees to the risk to their speakers.** Then silent checks first, a quiet left/right test, and the loud run in the daytime.
 - linux#9116, #9117 and #9118 are merged into `main`, but no packaged kernel has them yet. The newest is still 7.4.0-aurora27. The person is in no rush to update.
 - When a newer kernel is installed: check touch, `perf stat`, `TNSz` and the built-in display's HDR on it.
 
