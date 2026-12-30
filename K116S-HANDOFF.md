@@ -13,7 +13,7 @@ macOS started by itself, and the small charger is tested there. What is left is 
 3. Report: did Aurora start by itself, without the startup options?
 4. Log in to Aurora, open Claude, and say "I'm back". The MacBook session pulls first, then records `nvram` and runs `tools/hv check` (not run in macOS, PyYAML is missing there).
 
-**Small charger in macOS:** 4 of 4 plug-ins held 20 V at once, without the loop seen in Aurora. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). It is worth a report to Aurora: ask the person before posting. Also ask whether the cable was the same as in the Aurora runs.
+**Small charger in macOS:** 4 of 4 plug-ins held 20 V at once, without the loop seen in Aurora. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). The person says the cable was the same as in the Aurora runs. It is worth a report to Aurora: ask the person before posting.
 
 **If something goes wrong**
 
