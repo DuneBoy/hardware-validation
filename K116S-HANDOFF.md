@@ -8,7 +8,7 @@ Updated 29 December 2026, evening, from the MacBook.
 
 The normal kernel (`7.4.0-aurora27`) and its boot loader are back, and the login text is normal size. No restart is pending. The three pull requests have their hardware results and wait for the maintainers.
 
-Next, in the MacBook session: microphone and fingerprint reader with the lid closed, Touch ID at the lock screen, then Center Stage. After that, macOS and back, which needs the desktop again.
+Lid, microphone and Touch ID are done. Next, in the MacBook session: Center Stage, then the external display. After that, macOS and back, which needs the desktop again.
 
 ## What the test kernel was for
 
@@ -37,11 +37,9 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 
 With the person, no extra gear:
 
-- Microphone cuts off when the lid closes (`mic-lid-disconnect`)
-- Unlocking the screen with Touch ID (`touchid-internal`)
+- Raw microphone silence with the lid closed, at the next lid close (`mic-lid-disconnect`)
 - Center Stage; needs the package `aurora-camera-denoise-framing` (`center-stage`)
 - Choosing macOS as the startup disk and coming back (`nvram`)
-- Fingerprint reader off with the lid closed, with the external display (`touchid-lid-disable`)
 - Sound and adaptive sync on the external display (`display-audio`)
 - Charging on the right USB-C port, and powering a phone (`usb-pd`)
 
@@ -62,6 +60,7 @@ Needs a new issue: the kernel does not offer HDR on the built-in display ("not c
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 20:43, lid closed for 28 seconds without sleep: microphone and fingerprint reader switch off and come back, and Touch ID unlocks the lock screen. See [the evidence](evidence/k116s/20261229-aurora27-lid-touchid.md).
 - 29 December, 20:37, after removing the test kernel and restarting: normal kernel started, login text normal size again.
 - 29 December, 20:28, after 5 minutes asleep with the lid closed: woke up, built-in keyboard and trackpad work, touch test and all checks pass again.
 - 29 December, before sleep: guided touch test passes. 9 of 9 taps (centre, corners, edges), both diagonal drags, a pinch and five fingers at once. The graphics and Neural Engine tests give the same results as on the normal kernel.
