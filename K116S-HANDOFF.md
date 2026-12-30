@@ -4,12 +4,11 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 30 December 2026, after testing linux#9168, from the MacBook.
 
-## Now: post the hardware result for linux#9168
+## Now: nothing to do for the encoder, wait for linux#9168 to merge
 
-[linux#9168](https://github.com/aurora-silicon/linux/pull/9168) fixes [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) and was opened by somebody else. Tested here at its head `dd27fe1fd006` on 30 December: 14 of 14 clips pass, 3 of 3 keyframes have SPS and PPS instead of 1 of 3, no kernel errors. The files are identical to the ones from the MacBook's own smaller fix, so that fix is not needed.
+[linux#9168](https://github.com/aurora-silicon/linux/pull/9168) fixes [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) and was opened by somebody else. It passes here at its head `dd27fe1fd006`: 14 of 14 clips, no kernel errors. [The result is posted](https://github.com/aurora-silicon/linux/pull/9168#issuecomment-8211913290) with the person's OK. If its driver code changes, the test has to be repeated at the new head (`~/code/ave-test` on the MacBook).
 
-- The result is drafted on the MacBook only (`K116S-DRAFTS/5-encoder-comment.md`). Posting needs the person's OK. Check first that the head is still `dd27fe1f`.
-- The test driver stays loaded until the next restart. Then the original returns, with the bug, until a kernel with the fix is installed.
+The test driver stays loaded until the next restart. Then the original returns, with the bug, until a kernel with the fix is installed.
 
 ## Also open: wait for reviews and a newer kernel
 
