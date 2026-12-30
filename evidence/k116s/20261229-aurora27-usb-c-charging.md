@@ -46,4 +46,4 @@ Not known: whether another charger does this too, and whether macOS does with th
 
 ## Powering a phone
 
-A phone on the other left port (`1-0a`) for 30 seconds, while the Mac charged on `1-0c`: the Mac was the power source with a USB Power Delivery contract in 60 of 60 readings, the phone appeared as a USB 2 device, and the Mac kept charging. The power going to the phone was not measured.
+A phone on the other left port (`1-0a`) for 30 seconds, while the Mac charged on `1-0c`: the Mac was the power source with a USB Power Delivery contract in 60 of 60 readings, the phone appeared as a USB 2 device, and the Mac kept charging. The phone showed that it was charging. The power going to it was not measured.
