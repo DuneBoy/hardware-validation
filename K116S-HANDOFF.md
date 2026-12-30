@@ -2,36 +2,25 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, before restarting into the 16-fix test kernel, from the MacBook.
+Updated 30 December 2026, after testing the 16-fix kernel, from the MacBook.
 
-## Now: test 16 open linux pull requests in one kernel
+## Now: 16 open linux pull requests tested in one kernel, results not posted
 
-Built on the MacBook, not published: `7.4.0-aurora27.batch16`, linux `main` `cbc63452c8` with these heads merged unchanged.
+`7.4.0-aurora27.batch16`: linux `main` `cbc63452c8` with 16 heads merged unchanged. No fix failed a test. **Nothing is posted. Posting needs the person's OK, and the heads have to be checked again first.** Drafts are on the MacBook in `~/code/k116s-drafts/batch16`.
 
-| PR | Head | PR | Head |
-|---|---|---|---|
-| #8666 | `923b28f9c14b` | #8917 (with #8916) | `788ec43785a3` |
-| #8643 | `5fa4c66f0d26` | #9109 | `63fed000c91e` |
-| #9166 | `d81b68beaa9d` | #7943 | `665d5db2183b` |
-| #5704 | `318b3590e350` | #7363 | `d47e128f4808` |
-| #9090 | `b7ea1a3ab44a` | #8654 | `a6e3798ae679` |
-| #9015 | `6411e02488ef` | #8098 | `9659b2ed9630` |
-| #8967 | `c7ba04855841` | #8001 | `d27913ac4d50` |
-| #7110 | `fcdb39cc02b3` | #9186 | `a4442ac92d2d` |
+| Result | Pull requests |
+|---|---|
+| Works here, draft ready | #8666 sensors, #8643 PCIe power saving, #9166 Wi-Fi, #5704 Neural Engine messages, #9015 CPU idle, #8967 encoder, #8917 still picture, #9109 sleep message, #8654 microphones, #8001 old test files |
+| Nothing broke, but the fix itself was not exercised | #9090 (this Mac shows no bad temperature), #7110 (#8967 replaces its case here), #9186 (needs a frame that fails in the driver), #7943 (needs a stuck GPU queue), #7363 (needs a power and frame time comparison) |
+| Waits for one step | #8098: charger details read fine, read them again after unplugging and plugging in |
 
-Everything is in `~/code/aurora-batch16-build` on the MacBook.
+Found on the way:
 
-1. `sudo ~/code/aurora-batch16-build/install.sh` installs it and sets it to start once. Restart when it says READY.
-2. On the test kernel (`uname -r` ends in `batch16`): `tests/user.sh after`, then `sudo tests/root.sh` (about 6 minutes, three short sleeps). No sound is played. The results before the change are in `tests/before`.
-3. Restart: the normal kernel comes back. `sudo ~/code/aurora-batch16-build/remove.sh` removes the test kernel and brings the old hardware description back at the restart after it.
+- At startup, one speaker amplifier (`tas2764 3-003c`, Right Woofer 2) logged `bad TDM clock` 10 times in 0.2 s, then never again. None of the 16 touches that driver, so probably `main`. Not on aurora27. The speakers stay locked.
+- `pcieport 0000:00:01.0: Unable to change power state from D3hot to D0` once, before the second of three sleeps.
+- Encoder: a bit rate change can't go above twice the starting rate unless a peak is set. In the draft for #8967.
 
-**If it does not start:** hold the power button until the Mac turns off, then turn it on. The normal kernel and the old hardware description start.
-
-If something fails: try plain `main` next, because it is new too, then half of the pull requests.
-
-Already seen on 7.4.0-aurora27: forced keyframes are refused and a bit rate change ends the encode (#8967, #7110), and a lost AV1 frame gives 29 wrong pictures (#9186).
-
-**Post nothing without the person's OK.** Check that the heads are still the same first.
+**To finish on the MacBook:** restart (the normal kernel starts), run `sudo ~/code/aurora-batch16-build/remove.sh`, restart once more. Until then no system update, because the boot partition is nearly full. If a restart fails: hold the power button until it turns off, then turn it on.
 
 ## Also open: wait for reviews and a newer kernel
 
