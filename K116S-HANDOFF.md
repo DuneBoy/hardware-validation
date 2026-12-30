@@ -8,7 +8,9 @@ Updated 29 December 2026, evening, from the MacBook.
 
 The normal kernel (`7.4.0-aurora27`) and its boot loader are back, and the login text is normal size. No restart is pending. The three pull requests have their hardware results and wait for the maintainers.
 
-Lid, microphone and Touch ID are done. Next, in the MacBook session: Center Stage, then the external display. After that, macOS and back, which needs the desktop again.
+Lid, microphone and Touch ID are done. The Center Stage package waits for the password in the MacBook's terminal; the camera test then starts by itself.
+
+Next: charging on the right USB-C port and powering a phone (battery must not be full), wired headphones unplugging, one lid sleep with a file check, then whatever gear is at hand (HDMI cable and TV, SD card, USB drive). After that, macOS and back, which needs the desktop again.
 
 ## What the test kernel was for
 
@@ -33,6 +35,8 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 - On this branch, not in a pull request yet: Neural Engine, ray tracing and mesh shaders, power modes (working); cooperative matrix, storage speed, NFC, SME (partial). See [the evidence](evidence/k116s/20261229-aurora27-compute-storage.md).
 - On this branch: 6 GHz Wi-Fi (partial, no such network in range), Wi-Fi 7 and Thread (not supported yet), and local processor speed. See [the evidence](evidence/k116s/20261229-aurora27-radios-cpu.md).
 
+- On this branch: video encoder with MCTF, 4K and 10-bit. See [the evidence](evidence/k116s/20261229-aurora27-encoder.md).
+
 ## Still to test
 
 With the person, no extra gear:
@@ -47,7 +51,11 @@ Needs gear: HDMI cable, SD card, USB drive, Thunderbolt device, USB keyboard at 
 
 Ask first: Geekbench 6, because it publishes its result.
 
-Needs a new issue: the kernel does not offer HDR on the built-in display ("not checked on this Mac and firmware yet").
+HDR on the built-in display: no issue needed. [linux#9104](https://github.com/aurora-silicon/linux/pull/9104) already removed the block, after 7.4.0-aurora27 was built. Check the picture once a release has it. Don't force HDR on aurora27, the picture could be far too bright.
+
+Leave alone: Secure Boot (a mistake can stop Linux from starting), boot attestation, external graphics cards (one hung a K114s).
+
+Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS and PPS out of some keyframes on noisy video. See [the evidence](evidence/k116s/20261229-aurora27-encoder.md).
 
 ## How the handoff works
 
