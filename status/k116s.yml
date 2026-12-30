@@ -458,10 +458,12 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-usb-c-charging.md
     kernel: ec75a78e4884
-    note: 45 W (20 V, 2.25 A) accepted on both left ports with a full battery. Right
-      port, charging a battery that is not full, and powering devices not tested
+    note: 'Takes 20 V, 2.25 A on all three ports, but one 45 W charger often
+      loses the 20 V contract in a loop first: 3 of 8 plug-ins settled within 5 s,
+      others took 33 to 80 s or did not settle in the time measured. Second charger
+      not tested yet. Powers a phone over USB-C'
     state: partial
   video:
     aura: 1.0.0b23.2-2-gf9939cd4
