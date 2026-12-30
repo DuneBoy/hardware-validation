@@ -2,18 +2,14 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, before testing linux#9168, from the MacBook.
+Updated 30 December 2026, after testing linux#9168, from the MacBook.
 
-## Now: restart, then test linux#9168
+## Now: post the hardware result for linux#9168
 
-[linux#9168](https://github.com/aurora-silicon/linux/pull/9168) fixes [linux#9158](https://github.com/aurora-silicon/linux/issues/9158), was opened by somebody else on 30 December, and needs a hardware test. The person wants to test it. The code was read first: the change only parses bytes in memory. It is built at its head `dd27fe1fd006`, on the MacBook only, in `~/code/ave-test`.
+[linux#9168](https://github.com/aurora-silicon/linux/pull/9168) fixes [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) and was opened by somebody else. Tested here at its head `dd27fe1fd006` on 30 December: 14 of 14 clips pass, 3 of 3 keyframes have SPS and PPS instead of 1 of 3, no kernel errors. The files are identical to the ones from the MacBook's own smaller fix, so that fix is not needed.
 
-1. Restart normally into Aurora. No video recording or encoding before step 2.
-2. The person runs `sudo ~/code/ave-test/load-9168.sh`. It must end with `OK`. The original driver returns on the next restart.
-3. `~/code/ave-test/test-all.sh out-9168 pr9168/ave/apple-ave.ko out-ours` as the normal user. It must say `ALL PASS`, and `out-ours` is the comparison.
-4. Check that the pull request's head is still `dd27fe1f` before writing a result. Say that the driver was built outside the kernel tree, against 7.4.0-aurora27, with that kernel's own `apple-ave-dma`. Posting needs the person's OK. No AI credits.
-
-The MacBook's own smaller fix for the same bug also works (14 of 14 test clips). It is not posted, and a second pull request is not useful.
+- The result is drafted on the MacBook only (`K116S-DRAFTS/5-encoder-comment.md`). Posting needs the person's OK. Check first that the head is still `dd27fe1f`.
+- The test driver stays loaded until the next restart. Then the original returns, with the bug, until a kernel with the fix is installed.
 
 ## Also open: wait for reviews and a newer kernel
 
