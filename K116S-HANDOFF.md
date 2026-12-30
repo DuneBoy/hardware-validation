@@ -4,11 +4,15 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: post the results, then remove the test kernel
+## Now: remove the test kernel and restart
 
-All three fixes pass before and after a 5-minute lid-close sleep. The results are recorded on this branch. Waiting for the person's OK to post them on linux#9116, #9117, #9118 and #9105.
+The results are posted on [linux#9116](https://github.com/aurora-silicon/linux/pull/9116#issuecomment-8206189679), [#9117](https://github.com/aurora-silicon/linux/pull/9117#issuecomment-8206189955), [#9118](https://github.com/aurora-silicon/linux/pull/9118#issuecomment-8206190230) and, with install notes, [#9105](https://github.com/aurora-silicon/linux/issues/9105#issuecomment-8206190486).
 
-After that, the undo below and a restart. If the Mac does not start afterwards, hold the power button until it turns off, then turn it on.
+1. Run the undo below on the MacBook, then restart.
+2. `uname -r` should say `7.4.0-aurora27`, and the login text should be normal size again. The touchscreen stops working until Aurora ships the fix; that is expected.
+3. Leave the Mac on for a few minutes, so the boot loader keeps the restored version. Then open Claude Code on the MacBook again.
+
+If the Mac does not start, hold the power button until it turns off, then turn it on.
 
 **Undo** (then restart):
 
@@ -29,9 +33,7 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 | [linux#9106](https://github.com/aurora-silicon/linux/issues/9106) performance counters | [#9117](https://github.com/aurora-silicon/linux/pull/9117), `84990a9a2750` | `perf stat` on CPU 0, 6 and 12, before and after sleep. `aurora-diag suite` passes `cpu.pmu` | passes, also after sleep |
 | [linux#9107](https://github.com/aurora-silicon/linux/issues/9107) `TNSz` reads 1024 C | [#9118](https://github.com/aurora-silicon/linux/pull/9118), `9012413a39c7` | `TNSz` gives "No data available", other sensors normal. Suite passes `sensors.hwmon` | passes, also after sleep |
 
-The pull requests wait for a line with their commit, the Mac and the result.
-
-**To tell the maintainers**
+**Told to the maintainers**
 
 - This install boots with Limine, not GRUB, so "press Esc and pick the entry" does not apply. `aurora-limine-oneshot` starts the test entry once.
 - The package did not fit on the 511 MB boot partition (about 5 MB short), so it got no menu entry, and `pacman` only showed a hook error. Rebuilding its initramfs with `xz -9` made it fit.
