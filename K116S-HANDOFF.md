@@ -4,9 +4,11 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: testing on the test kernel
+## Now: post the results, then remove the test kernel
 
-The restart worked and the boot loader kept the test version. The built-in keyboard and trackpad work. The touchscreen, counters and `TNSz` all pass before sleep. Next: close the lid for about two minutes, open it, log in, and run the same checks again. Then record the results and do the undo below.
+All three fixes pass before and after a 5-minute lid-close sleep. The results are recorded on this branch. Waiting for the person's OK to post them on linux#9116, #9117, #9118 and #9105.
+
+After that, the undo below and a restart. If the Mac does not start afterwards, hold the power button until it turns off, then turn it on.
 
 **Undo** (then restart):
 
@@ -23,9 +25,9 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 
 | Issue | Fix | To check | Result |
 |---|---|---|---|
-| [linux#9105](https://github.com/aurora-silicon/linux/issues/9105) touchscreen | [#9116](https://github.com/aurora-silicon/linux/pull/9116), `c1bd48067d24` | Keyboard and trackpad first. Taps in the centre and all corners, dragging, pinching, then again after sleep | passes before sleep |
-| [linux#9106](https://github.com/aurora-silicon/linux/issues/9106) performance counters | [#9117](https://github.com/aurora-silicon/linux/pull/9117), `84990a9a2750` | `perf stat` on CPU 0, 6 and 12, before and after sleep. `aurora-diag suite` passes `cpu.pmu` | passes before sleep |
-| [linux#9107](https://github.com/aurora-silicon/linux/issues/9107) `TNSz` reads 1024 C | [#9118](https://github.com/aurora-silicon/linux/pull/9118), `9012413a39c7` | `TNSz` gives "No data available", other sensors normal. Suite passes `sensors.hwmon` | passes before sleep |
+| [linux#9105](https://github.com/aurora-silicon/linux/issues/9105) touchscreen | [#9116](https://github.com/aurora-silicon/linux/pull/9116), `c1bd48067d24` | Keyboard and trackpad first. Taps in the centre and all corners, dragging, pinching, then again after sleep | passes, also after sleep |
+| [linux#9106](https://github.com/aurora-silicon/linux/issues/9106) performance counters | [#9117](https://github.com/aurora-silicon/linux/pull/9117), `84990a9a2750` | `perf stat` on CPU 0, 6 and 12, before and after sleep. `aurora-diag suite` passes `cpu.pmu` | passes, also after sleep |
+| [linux#9107](https://github.com/aurora-silicon/linux/issues/9107) `TNSz` reads 1024 C | [#9118](https://github.com/aurora-silicon/linux/pull/9118), `9012413a39c7` | `TNSz` gives "No data available", other sensors normal. Suite passes `sensors.hwmon` | passes, also after sleep |
 
 The pull requests wait for a line with their commit, the Mac and the result.
 
@@ -38,6 +40,7 @@ The pull requests wait for a line with their commit, the Mac and the result.
 ## Done
 
 - First results: merged in [hardware-validation#374](https://github.com/aurora-silicon/hardware-validation/pull/374).
+- Test kernel: touchscreen, CPU counters and `TNSz` pass. See [the evidence](evidence/k116s/20261229-test-k116s-1.md). Not in a pull request yet.
 - On this branch, not in a pull request yet: Neural Engine, ray tracing and mesh shaders, power modes (working); cooperative matrix, storage speed, NFC, SME (partial). See [the evidence](evidence/k116s/20261229-aurora27-compute-storage.md).
 
 ## Still to test
@@ -69,5 +72,6 @@ Needs a new issue: the kernel does not offer HDR on the built-in display ("not c
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 20:28, after 5 minutes asleep with the lid closed: woke up, password typed on the built-in keyboard, touch test and all checks pass again.
 - 29 December, before sleep: guided touch test passes. 9 of 9 taps (centre, corners, edges), both diagonal drags, a pinch and five fingers at once. The graphics and Neural Engine tests give the same results as on the normal kernel.
 - 29 December, 20:17, after the restart: test kernel started by itself. Built-in keyboard and trackpad work. The text login was tiny: this test build has no 16x32 console font (`CONFIG_FONT_TER16x32`), so the console falls back to 8x16. The normal kernel has it.
