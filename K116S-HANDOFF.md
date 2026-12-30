@@ -8,9 +8,11 @@ Updated 29 December 2026, evening, from the MacBook.
 
 The normal kernel (`7.4.0-aurora27`) and its boot loader are back, and the login text is normal size. No restart is pending. The three pull requests have their hardware results and wait for the maintainers.
 
-Lid, microphone and Touch ID are done. The Center Stage package waits for the password in the MacBook's terminal; the camera test then starts by itself.
+Done in this round: lid, microphone, Touch ID, HDMI, HDCP, the USB drive and Center Stage.
 
-Next: charging on the right USB-C port and powering a phone (battery must not be full), wired headphones unplugging, one lid sleep with a file check, then whatever gear is at hand (HDMI cable and TV, SD card, USB drive). After that, macOS and back, which needs the desktop again.
+**In progress: charging on the right USB-C port.** On the first try the charger (45 W) was found, the Mac asked for 20 V, and the connection dropped and started again for the whole 20 seconds. The battery (91%) kept draining. Next: the same charger in a left port for 15 seconds, then in the right port with the plug turned over. The MacBook measures both by itself and shows the steps in a list on both screens. Not in `usb-pd` yet.
+
+After that: powering a phone, wired headphones unplugging, sound over HDMI if the monitor has speakers or a headphone jack, one lid sleep with a file check, an SD card. Then macOS and back, which needs the desktop again.
 
 ## What the test kernel was for
 
@@ -36,18 +38,19 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 - On this branch: 6 GHz Wi-Fi (partial, no such network in range), Wi-Fi 7 and Thread (not supported yet), and local processor speed. See [the evidence](evidence/k116s/20261229-aurora27-radios-cpu.md).
 
 - On this branch: video encoder with MCTF, 4K and 10-bit. See [the evidence](evidence/k116s/20261229-aurora27-encoder.md).
+- On this branch: HDMI, HDCP and USB drive (working), Center Stage (partial). See [the evidence](evidence/k116s/20261229-aurora27-hdmi-usb-camera.md).
 
 ## Still to test
 
 With the person, no extra gear:
 
 - Raw microphone silence with the lid closed, at the next lid close (`mic-lid-disconnect`)
-- Center Stage; needs the package `aurora-camera-denoise-framing` (`center-stage`)
+- Center Stage: why the tracking cuts in and out (`center-stage`, partial)
 - Choosing macOS as the startup disk and coming back (`nvram`)
 - Sound and adaptive sync on the external display (`display-audio`)
 - Charging on the right USB-C port, and powering a phone (`usb-pd`)
 
-Needs gear: HDMI cable, SD card, USB drive, Thunderbolt device, USB keyboard at the boot menu.
+Needs gear: a 4K TV, SD card, Thunderbolt device, USB keyboard at the boot menu.
 
 Ask first: Geekbench 6, because it publishes its result.
 
@@ -68,6 +71,7 @@ Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 20:50 to 21:05: HDMI monitor up to 1080p at 144 Hz with two reconnects, both HDCP types, USB drive on all three ports. Center Stage tracking kept cutting in and out. The right USB-C port did not hold the charger.
 - 29 December, 20:43, lid closed for 28 seconds without sleep: microphone and fingerprint reader switch off and come back, and Touch ID unlocks the lock screen. See [the evidence](evidence/k116s/20261229-aurora27-lid-touchid.md).
 - 29 December, 20:37, after removing the test kernel and restarting: normal kernel started, login text normal size again.
 - 29 December, 20:28, after 5 minutes asleep with the lid closed: woke up, built-in keyboard and trackpad work, touch test and all checks pass again.
