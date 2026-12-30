@@ -6,7 +6,7 @@ Updated 30 December 2026, after posting the results of the 16-fix kernel, from t
 
 ## Now: 16 open linux pull requests tested in one kernel, 12 results posted
 
-`7.4.0-aurora27.batch16`: linux `main` `cbc63452c8` with 16 heads merged unchanged. No fix failed a test. The 11 results that work here are posted as comments on the pull requests, with the person's OK. Texts and links: `~/code/k116s-drafts/batch16` on the MacBook. If a head changes, its result counts for the old one only.
+`7.4.0-aurora27.batch16`: linux `main` `cbc63452c8` with 16 heads merged unchanged. No fix failed a test. The 11 results that work here, and #9090, are posted as comments on the pull requests, with the person's OK. Texts and links: `~/code/k116s-drafts/batch16` on the MacBook. If a head changes, its result counts for the old one only.
 
 | Result | Pull requests |
 |---|---|
@@ -19,7 +19,7 @@ Found on the way:
 - `pcieport 0000:00:01.0: Unable to change power state from D3hot to D0` once, before the second of three sleeps.
 - Encoder: a bit rate change can't go above twice the starting rate unless a peak is set. Reported on #8967.
 
-**To finish on the MacBook:** restart (the normal kernel starts), run `sudo ~/code/aurora-batch16-build/remove.sh`, restart once more. Until then no system update, because the boot partition is nearly full. If a restart fails: hold the power button until it turns off, then turn it on.
+**To finish on the MacBook:** the test kernel is removed (30 December). One restart is left, which tries the normal kernel's own hardware description (Stage 2) again. Unlock the disk as usual, then check that it was committed. No system update before that. If a restart fails: hold the power button until it turns off, then turn it on.
 
 ## Also open: wait for reviews and a newer kernel
 
