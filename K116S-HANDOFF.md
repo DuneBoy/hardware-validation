@@ -2,21 +2,44 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, after testing linux#9168, from the MacBook.
+Updated 30 December 2026, before restarting into the 16-fix test kernel, from the MacBook.
 
-## Now: nothing to do for the encoder, wait for linux#9168 to merge
+## Now: test 16 open linux pull requests in one kernel
 
-[linux#9168](https://github.com/aurora-silicon/linux/pull/9168) fixes [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) and was opened by somebody else. It passes here at its head `dd27fe1fd006`: 14 of 14 clips, no kernel errors. [The result is posted](https://github.com/aurora-silicon/linux/pull/9168#issuecomment-8211913290) with the person's OK. If its driver code changes, the test has to be repeated at the new head (`~/code/ave-test` on the MacBook).
+Built on the MacBook, not published: `7.4.0-aurora27.batch16`, linux `main` `cbc63452c8` with these heads merged unchanged.
 
-The test driver stays loaded until the next restart. Then the original returns, with the bug, until a kernel with the fix is installed.
+| PR | Head | PR | Head |
+|---|---|---|---|
+| #8666 | `923b28f9c14b` | #8917 (with #8916) | `788ec43785a3` |
+| #8643 | `5fa4c66f0d26` | #9109 | `63fed000c91e` |
+| #9166 | `d81b68beaa9d` | #7943 | `665d5db2183b` |
+| #5704 | `318b3590e350` | #7363 | `d47e128f4808` |
+| #9090 | `b7ea1a3ab44a` | #8654 | `a6e3798ae679` |
+| #9015 | `6411e02488ef` | #8098 | `9659b2ed9630` |
+| #8967 | `c7ba04855841` | #8001 | `d27913ac4d50` |
+| #7110 | `fcdb39cc02b3` | #9186 | `a4442ac92d2d` |
+
+Everything is in `~/code/aurora-batch16-build` on the MacBook.
+
+1. `sudo ~/code/aurora-batch16-build/install.sh` installs it and sets it to start once. Restart when it says READY.
+2. On the test kernel (`uname -r` ends in `batch16`): `tests/user.sh after`, then `sudo tests/root.sh` (about 6 minutes, three short sleeps). No sound is played. The results before the change are in `tests/before`.
+3. Restart: the normal kernel comes back. `sudo ~/code/aurora-batch16-build/remove.sh` removes the test kernel and brings the old hardware description back at the restart after it.
+
+**If it does not start:** hold the power button until the Mac turns off, then turn it on. The normal kernel and the old hardware description start.
+
+If something fails: try plain `main` next, because it is new too, then half of the pull requests.
+
+Already seen on 7.4.0-aurora27: forced keyframes are refused and a bit rate change ends the encode (#8967, #7110), and a lost AV1 frame gives 29 wrong pictures (#9186).
+
+**Post nothing without the person's OK.** Check that the heads are still the same first.
 
 ## Also open: wait for reviews and a newer kernel
 
 Back in Aurora. The startup disk test is finished: both restarts worked by themselves. Posted with the person's OK:
 
-- [hardware-validation#379](https://github.com/aurora-silicon/hardware-validation/pull/379): all results so far, from the branch `k116s-results-2` (no `TEMP` commits). New results go on this branch first, then into a new pull request or that one while it is open.
+- [hardware-validation#379](https://github.com/aurora-silicon/hardware-validation/pull/379): all results so far. **Merged on 30 December.** New results need a new pull request.
 - [linux#9157](https://github.com/aurora-silicon/linux/issues/9157): the small charger's loop
-- [linux#9158](https://github.com/aurora-silicon/linux/issues/9158): H.264 keyframes without SPS and PPS
+- [linux#9158](https://github.com/aurora-silicon/linux/issues/9158): H.264 keyframes without SPS and PPS. Its fix, linux#9168, is merged into `main`.
 - [Question on speakerguardd#214](https://github.com/aurora-silicon/speakerguardd/issues/214#issuecomment-8208413768): is a K116s cleared for the loud speaker test, how to get past the mute for it, and when to stop. **Leave the mute alone until Aurora answers and the person agrees to the risk to their speakers.** Then silent checks first, a quiet left/right test, and the loud run in the daytime.
 - linux#9116, #9117 and #9118 are merged into `main`, but no packaged kernel has them yet. The newest is still 7.4.0-aurora27. The person is in no rush to update.
 - When a newer kernel is installed: check touch, `perf stat`, `TNSz` and the built-in display's HDR on it.
