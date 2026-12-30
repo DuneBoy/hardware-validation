@@ -15,7 +15,7 @@ Updated 30 December 2026, after posting the results of the 16-fix kernel, from t
 
 Found on the way:
 
-- At startup, one speaker amplifier (`tas2764 3-003c`, Right Woofer 2) logged `bad TDM clock` 10 times in 0.2 s, then never again. None of the 16 touches that driver, so probably `main`. Not on aurora27. The speakers stay locked.
+- At startup, one speaker amplifier (`tas2764 3-003c`, Right Woofer 2) logged `bad TDM clock` 10 times in 0.2 s, then never again. None of the 16 touches that driver, so probably `main`. Not on aurora27 (11 boots). The speakers stay locked. Reported in [linux#9223](https://github.com/aurora-silicon/linux/issues/9223).
 - `pcieport 0000:00:01.0: Unable to change power state from D3hot to D0` once, before the second of three sleeps.
 - Encoder: a bit rate change can't go above twice the starting rate unless a peak is set. Reported on #8967.
 
