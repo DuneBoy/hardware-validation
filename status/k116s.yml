@@ -196,10 +196,11 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-headphones.md
     kernel: ec75a78e4884
-    note: Left and right correct, output switches to the jack. Sometimes a very faint
-      crackle as playback starts; switching back on unplug not tested
+    note: Left and right correct. Output moves to the jack on plugging in and back
+      on unplugging, 2 of 2 times (to Bluetooth; fallback to the speakers not tested).
+      Sometimes a very faint crackle as playback starts
     state: partial
   input:
     aura: 1.0.0b23.2-2-gf9939cd4
