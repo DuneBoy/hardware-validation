@@ -4,24 +4,14 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: restart from macOS back to Aurora
+## Now: post the results, with the person's OK
 
-macOS started by itself, and the small charger is tested there. What is left is the way back (`nvram`). `boot-volume`, read in macOS, still points to the Aurora volume, so the restart should come back to Aurora by itself.
+Back in Aurora. The startup disk test is finished: both restarts worked by themselves.
 
-1. Connect MagSafe or the power brick. **Don't install macOS updates.**
-2. Choose Apple menu > Restart. **Hands off the keyboard and power button.**
-3. Report: did Aurora start by itself, without the startup options?
-4. Log in to Aurora, open Claude, and say "I'm back". The MacBook session pulls first, then records `nvram` and runs `tools/hv check` (not run in macOS, PyYAML is missing there).
-
-**Small charger in macOS:** 4 of 4 plug-ins held 20 V at once, without the loop seen in Aurora. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). The person says the cable was the same as in the Aurora runs. It is worth a report to Aurora: ask the person before posting.
-
-**If something goes wrong**
-
-- macOS starts again: hold the power button until startup options appear, pick Aurora, press Return. Report it; it is a useful result.
-- A black screen for more than two minutes: hold the power button until the Mac turns off, then hold it again until startup options appear, and pick Aurora.
-- "macOS needs to be reinstalled": don't reinstall. See [the guide](K116S-GUIDE.md).
-
-Everything else that this evening's gear allows is done. No SD card. Sound over HDMI needs another display, because the LG has no speakers or headphone jack.
+- The clean pull request branch is `k116s-results-2`, only on the MacBook. It has every result commit from this branch and none of the `TEMP` ones.
+- Drafts of the pull request and two issues (small charger loop, H.264 headers) are on the MacBook in `K116S-DRAFTS/`, not in git. Nothing is posted yet.
+- linux#9116, #9117 and #9118 are merged into `main`, but no packaged kernel has them yet. The newest is still 7.4.0-aurora27. The person is in no rush to update.
+- When a newer kernel is installed: check touch, `perf stat`, `TNSz` and the built-in display's HDR on it.
 
 ## What the test kernel was for
 
@@ -54,7 +44,6 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 With the person, no extra gear:
 
 - Center Stage: why the tracking cuts in and out (`center-stage`, partial)
-- Coming back from macOS (`nvram`; the way there worked)
 - Sound and adaptive sync on the external display (`display-audio`)
 - More than 60 W over USB-C (`usb-pd`, partial)
 
@@ -79,6 +68,7 @@ Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 21:43, restart from macOS: Aurora started by itself, without the startup options.
 - 29 December, 21:36 to 21:40, macOS 27.3.1: small USB-C charger plugged in twice on the right and twice on the left next to MagSafe. 20 V held at once every time, until it was unplugged.
 - 29 December, 21:30, restart from Aurora with macOS chosen for one start: macOS started by itself, without the startup options.
 - 29 December, 21:25, lid closed for about 70 seconds with a deep sleep: raw microphones silent, files intact, everything back after opening. See [the evidence](evidence/k116s/20261229-aurora27-lid-storage.md).
