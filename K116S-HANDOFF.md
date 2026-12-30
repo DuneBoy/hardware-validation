@@ -10,9 +10,8 @@ Updated 30 December 2026, after testing the 16-fix kernel, from the MacBook.
 
 | Result | Pull requests |
 |---|---|
-| Works here, draft ready | #8666 sensors, #8643 PCIe power saving, #9166 Wi-Fi, #5704 Neural Engine messages, #9015 CPU idle, #8967 encoder, #8917 still picture, #9109 sleep message, #8654 microphones, #8001 old test files |
+| Works here, draft ready | #8666 sensors, #8643 PCIe power saving, #9166 Wi-Fi, #5704 Neural Engine messages, #9015 CPU idle, #8967 encoder, #8917 still picture, #9109 sleep message, #8654 microphones, #8001 old test files, #8098 charger details (same after a replug) |
 | Nothing broke, but the fix itself was not exercised | #9090 (this Mac shows no bad temperature), #7110 (#8967 replaces its case here), #9186 (needs a frame that fails in the driver), #7943 (needs a stuck GPU queue), #7363 (needs a power and frame time comparison) |
-| Waits for one step | #8098: charger details read fine, read them again after unplugging and plugging in |
 
 Found on the way:
 
