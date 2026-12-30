@@ -58,8 +58,8 @@ Trackpad: see Hyprland below.
 ## Restart and boot menu
 
 - `sudo reboot` restarts and Linux starts by itself.
-- The GRUB menu is hidden by default. Esc on the built-in keyboard opens it, and Enter starts Linux.
-- Arrow keys on the built-in keyboard: up, down, left and right move the cursor in the GRUB editor (`e`). The menu has only one entry, so moving between entries could not be tried.
+- The boot menu (Limine; an earlier version of this file said GRUB) is hidden by default. Esc on the built-in keyboard opens it, and Enter starts Linux.
+- Arrow keys on the built-in keyboard: up, down, left and right move the cursor in the menu's editor (`e`). The menu has only one entry, so moving between entries could not be tried.
 - `sudo poweroff` turns the Mac off. The MagSafe light goes off briefly while it powers off.
 - Menu entry and arrow keys were tried after a full power off, Enter after a restart.
 

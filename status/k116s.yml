@@ -51,7 +51,8 @@ features:
     date: '2026-12-29'
     evidence: evidence/k116s/20261229-arch-minimal.md
     kernel: ec75a78e4884
-    note: 'GRUB: Esc, Enter and arrow keys work. U-Boot''s own prompt not tried'
+    note: 'Limine boot menu: Esc, Enter and arrow keys work. U-Boot''s own prompt
+      not tried'
     state: partial
   cam-privacy-led:
     aura: 1.0.0b23.2-2-gf9939cd4
@@ -100,10 +101,10 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
-    kernel: ec75a78e4884
-    note: 'From the suite: cbc, ctr and ecb drivers of apple-sio registered. No throughput
-      test'
+    evidence: evidence/k116s/20261229-test-k116s-1.md
+    kernel: 1e438e3950f1
+    note: Kernel self-tests pass for the apple-sio cbc, ctr and ecb drivers, on a
+      test build that has them enabled. No throughput test
     state: working
   deep-sleep:
     aura: 1.0.0b23.2-2-gf9939cd4
@@ -375,8 +376,8 @@ features:
     date: '2026-12-29'
     evidence: evidence/k116s/20261229-arch-minimal.md
     kernel: ec75a78e4884
-    note: OS firmware 27.2; the tool could not read the system firmware version
-    state: partial
+    note: OS firmware 27.2. The tool reads the system firmware version as unknown
+    state: working
   thread:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -445,10 +446,10 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-encoder.md
     kernel: ec75a78e4884
-    note: H.264 and HEVC at 1920x1080 encode correctly, about 7 times real time. MCTF
-      pre-filter not tested
+    note: H.264 and HEVC up to 3840x2160, HEVC Main10 and the MCTF pre-filter work.
+      H.264 constant quality on noisy video leaves SPS and PPS out of some keyframes
     state: partial
   vrr:
     aura: 1.0.0b23.2-2-gf9939cd4
