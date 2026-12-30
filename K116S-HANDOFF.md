@@ -4,12 +4,13 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: post the results, with the person's OK
+## Now: wait for reviews and a newer kernel
 
-Back in Aurora. The startup disk test is finished: both restarts worked by themselves.
+Back in Aurora. The startup disk test is finished: both restarts worked by themselves. Posted with the person's OK:
 
-- The clean pull request branch is `k116s-results-2`, only on the MacBook. It has every result commit from this branch and none of the `TEMP` ones.
-- Drafts of the pull request and two issues (small charger loop, H.264 headers) are on the MacBook in `K116S-DRAFTS/`, not in git. Nothing is posted yet.
+- [hardware-validation#379](https://github.com/aurora-silicon/hardware-validation/pull/379): all results so far, from the branch `k116s-results-2` (no `TEMP` commits). New results go on this branch first, then into a new pull request or that one while it is open.
+- [linux#9157](https://github.com/aurora-silicon/linux/issues/9157): the small charger's loop
+- [linux#9158](https://github.com/aurora-silicon/linux/issues/9158): H.264 keyframes without SPS and PPS
 - linux#9116, #9117 and #9118 are merged into `main`, but no packaged kernel has them yet. The newest is still 7.4.0-aurora27. The person is in no rush to update.
 - When a newer kernel is installed: check touch, `perf stat`, `TNSz` and the built-in display's HDR on it.
 
@@ -32,12 +33,12 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 ## Done
 
 - First results: merged in [hardware-validation#374](https://github.com/aurora-silicon/hardware-validation/pull/374).
-- Test kernel: touchscreen, CPU counters and `TNSz` pass. See [the evidence](evidence/k116s/20261229-test-k116s-1.md). Not in a pull request yet.
-- On this branch, not in a pull request yet: Neural Engine, ray tracing and mesh shaders, power modes (working); cooperative matrix, storage speed, NFC, SME (partial). See [the evidence](evidence/k116s/20261229-aurora27-compute-storage.md).
-- On this branch: 6 GHz Wi-Fi (partial, no such network in range), Wi-Fi 7 and Thread (not supported yet), and local processor speed. See [the evidence](evidence/k116s/20261229-aurora27-radios-cpu.md).
+- Test kernel: touchscreen, CPU counters and `TNSz` pass. See [the evidence](evidence/k116s/20261229-test-k116s-1.md). In #379.
+- In #379: Neural Engine, ray tracing and mesh shaders, power modes (working); cooperative matrix, storage speed, NFC, SME (partial). See [the evidence](evidence/k116s/20261229-aurora27-compute-storage.md).
+- In #379: 6 GHz Wi-Fi (partial, no such network in range), Wi-Fi 7 and Thread (not supported yet), and local processor speed. See [the evidence](evidence/k116s/20261229-aurora27-radios-cpu.md).
 
-- On this branch: video encoder with MCTF, 4K and 10-bit. See [the evidence](evidence/k116s/20261229-aurora27-encoder.md).
-- On this branch: HDMI, HDCP and USB drive (working), Center Stage (partial). See [the evidence](evidence/k116s/20261229-aurora27-hdmi-usb-camera.md).
+- In #379: video encoder with MCTF, 4K and 10-bit. See [the evidence](evidence/k116s/20261229-aurora27-encoder.md).
+- In #379: HDMI, HDCP and USB drive (working), Center Stage (partial). See [the evidence](evidence/k116s/20261229-aurora27-hdmi-usb-camera.md).
 
 ## Still to test
 
@@ -54,8 +55,6 @@ Ask first: Geekbench 6, because it publishes its result.
 HDR on the built-in display: no issue needed. [linux#9104](https://github.com/aurora-silicon/linux/pull/9104) already removed the block, after 7.4.0-aurora27 was built. Check the picture once a release has it. Don't force HDR on aurora27, the picture could be far too bright.
 
 Leave alone: Secure Boot (a mistake can stop Linux from starting), boot attestation, external graphics cards (one hung a K114s).
-
-Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS and PPS out of some keyframes on noisy video. See [the evidence](evidence/k116s/20261229-aurora27-encoder.md).
 
 ## How the handoff works
 
