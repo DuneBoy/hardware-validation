@@ -2,16 +2,18 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, after the encoder test, from the MacBook.
+Updated 30 December 2026, before testing linux#9168, from the MacBook.
 
-## Now: decide what to do with the encoder fix
+## Now: restart, then test linux#9168
 
-The MacBook's own fix for [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) works on the real encoder (30 December): 3 of 3 keyframes have SPS and PPS instead of 1 of 3, playback starts from each of them, the pictures are identical to the old driver's, and HEVC still decodes. Not posted.
+[linux#9168](https://github.com/aurora-silicon/linux/pull/9168) fixes [linux#9158](https://github.com/aurora-silicon/linux/issues/9158), was opened by somebody else on 30 December, and needs a hardware test. The person wants to test it. The code was read first: the change only parses bytes in memory. It is built at its head `dd27fe1fd006`, on the MacBook only, in `~/code/ave-test`.
 
-- Somebody else opened [linux#9168](https://github.com/aurora-silicon/linux/pull/9168) for the same bug at 05:21 UTC on 30 December. It checks more fields and has KUnit tests, but has not run on hardware. A second pull request for the same bug is not useful.
-- #9168 has NOT been built or tested here. Its hardware row needs exactly its head (`dd27fe1f` when checked), and a restart before loading it, because this session's encoder has been used.
-- A comment with our results is drafted on the MacBook only. Posting it needs the person's OK.
-- Files, MacBook only: `~/code/ave-test`, and `~/code/aurora-linux` (branch `ave-h264-sps`). The test driver is loaded until the next restart.
+1. Restart normally into Aurora. No video recording or encoding before step 2.
+2. The person runs `sudo ~/code/ave-test/load-9168.sh`. It must end with `OK`. The original driver returns on the next restart.
+3. `~/code/ave-test/test-all.sh out-9168 pr9168/ave/apple-ave.ko out-ours` as the normal user. It must say `ALL PASS`, and `out-ours` is the comparison.
+4. Check that the pull request's head is still `dd27fe1f` before writing a result. Say that the driver was built outside the kernel tree, against 7.4.0-aurora27, with that kernel's own `apple-ave-dma`. Posting needs the person's OK. No AI credits.
+
+The MacBook's own smaller fix for the same bug also works (14 of 14 test clips). It is not posted, and a second pull request is not useful.
 
 ## Also open: wait for reviews and a newer kernel
 
