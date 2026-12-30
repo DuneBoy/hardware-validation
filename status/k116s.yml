@@ -470,6 +470,7 @@ features:
     by: DuneBoy
     date: '2026-12-29'
     evidence: evidence/k116s/20261229-aurora27-usb-c-charging.md
+    issue: https://github.com/aurora-silicon/linux/issues/9157
     kernel: ec75a78e4884
     note: 'Apple''s power brick at 60 W: charging holds within 5 s on all three ports,
       4 of 4. A small 45 W charger often loses the 20 V contract in a loop first:
@@ -491,6 +492,7 @@ features:
     by: DuneBoy
     date: '2026-12-29'
     evidence: evidence/k116s/20261229-aurora27-encoder.md
+    issue: https://github.com/aurora-silicon/linux/issues/9158
     kernel: ec75a78e4884
     note: H.264 and HEVC up to 3840x2160, HEVC Main10 and the MCTF pre-filter work.
       H.264 constant quality on noisy video leaves SPS and PPS out of some keyframes
