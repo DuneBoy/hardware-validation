@@ -4,21 +4,40 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: tests with the person at the MacBook
+## Now: macOS and back
 
-The normal kernel (`7.4.0-aurora27`) and its boot loader are back, and the login text is normal size. No restart is pending. The three pull requests have their hardware results and wait for the maintainers.
+The person is at the MacBook and follows these steps with the desktop session. It can't see the MacBook, so go one step at a time, ask what is on the screen, and write the answers under "Reports".
 
-Done in this round: lid, microphone, Touch ID, HDMI, HDCP, the USB drive and Center Stage.
+**What it tests:** the startup disk (`nvram`), and whether the small USB-C charger also cuts in and out in macOS (`usb-pd`).
 
-**USB-C charging is measured.** The MacBook's own power brick holds 20 V within 5 seconds on all three ports, 4 of 4 times. The small 45 W charger often loses 20 V and tries again for up to 80 seconds. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). Later, in macOS: plug the small charger in four times and see whether charging also cuts in and out there. If it doesn't, it is worth a report to Aurora (ask the person before posting).
+**How it is set up:** `aurora-bless --next --set-boot-macos` picks macOS for one start only. Aurora stays the normal choice, so the restart after that should come back by itself. The script keeps a copy of the startup settings on the MacBook and stops if anything looks wrong.
 
-Powering a phone: the Mac was the power source for all 30 seconds. The phone showed that it was charging.
+1. Save open work. Connect MagSafe or the power brick.
+2. On the MacBook, in the terminal tab "Restart into macOS": use the finger or the password. Check that it says `after: normal:` with Aurora and `after: next:` with macOS (usually "Macintosh HD"). Press Enter. The Mac restarts.
+3. **Hands off the keyboard and power button.** Report: did macOS start by itself?
+4. Log in. **Don't install macOS updates**, also if a window offers them.
+5. Unplug MagSafe and the brick, so that no charger is connected. Open Terminal (Command + Space, type `Terminal`, press Return) and paste:
 
-Wired headphones: done, sound moves to the jack and back.
+   ```
+   for i in {1..480}; do echo "$(date +%T) $(pmset -g batt | head -1)"; sleep 0.5; done | uniq -f1
+   ```
 
-Lid close: done. The raw microphones are silent with the lid closed, files survive deep sleep, and TRIM works.
+   It prints a line only when the power source changes, and stops after about 4 minutes.
+6. Plug the **small charger** in and leave it for 45 seconds, then unplug it for 5 seconds. Do this four times: right, right, left, left.
+   - Good: one "AC Power" line per plug-in and one "Battery Power" line per unplug, 8 changes in all.
+   - The same fault as in Aurora: the lines keep switching while nobody touches the plug.
+   - Report the number of changes, or read the lines out.
+7. Reconnect MagSafe or the brick. Choose Apple menu > Restart. Hands off again.
+8. Report: did Aurora start by itself, without the startup options?
+9. Log in to Aurora, open Claude, and say "I'm back". The desktop session pushes its reports first; the MacBook session pulls.
 
-Next: an SD card if there is one, then macOS and back (`nvram`), which needs the desktop and two restarts. In macOS, also plug the small USB-C charger in four times. The LG monitor has no speakers or headphone jack, so sound over HDMI needs another display.
+**If something goes wrong**
+
+- macOS starts again in step 8: hold the power button until startup options appear, pick Aurora, press Return. Report it; it is a useful result.
+- A black screen for more than two minutes: hold the power button until the Mac turns off, then hold it again until startup options appear, and pick Aurora.
+- "macOS needs to be reinstalled": don't reinstall. See [the guide](K116S-GUIDE.md).
+
+Everything else that this evening's gear allows is done. No SD card. Sound over HDMI needs another display, because the LG has no speakers or headphone jack.
 
 ## What the test kernel was for
 
