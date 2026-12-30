@@ -205,6 +205,16 @@ features:
     kernel: ec75a78e4884
     note: Amber while charging, green at the limit and when full
     state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-lid-touchid.md
+    kernel: ec75a78e4884
+    note: Internal Mic Jack turns off and the processed microphone stream ends when
+      the lid closes; a new stream works after opening. Silence of the raw array was
+      not measured
+    state: partial
   mics:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -380,11 +390,20 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-lid-touchid.md
     kernel: ec75a78e4884
-    note: Enrol, match, no-match, sudo, and match after deep sleep work. Screen unlock
-      not tested
-    state: partial
+    note: Enrol, match, no-match, sudo, match after deep sleep, and unlocking hyprlock
+      with its fingerprint option on
+    state: working
+  touchid-lid-disable:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-lid-touchid.md
+    kernel: ec75a78e4884
+    note: 'Real lid close with sleep held off, no external display: fprintd lists
+      no reader while closed, and the finger matches after opening'
+    state: working
   touchscreen:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
