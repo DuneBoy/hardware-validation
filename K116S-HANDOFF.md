@@ -10,7 +10,7 @@ The normal kernel (`7.4.0-aurora27`) and its boot loader are back, and the login
 
 Done in this round: lid, microphone, Touch ID, HDMI, HDCP, the USB drive and Center Stage.
 
-**In progress: USB-C charging.** The Mac often gets 20 V, loses it 0.6 seconds later and tries again, on both sides, for anything from 2 to 80 seconds. It isn't the direction of the plug or a loose plug. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). Next: the same four plug-ins with the MacBook's own power brick and a USB-C to USB-C cable; the steps show in a list on the screen. If the brick settles every time, the small charger is the likely cause. If it doesn't, write a report for Aurora (ask the person before posting). In macOS later, try the small charger there too.
+**USB-C charging is measured.** The MacBook's own power brick holds 20 V within 5 seconds on all three ports, 4 of 4 times. The small 45 W charger often loses 20 V and tries again for up to 80 seconds. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). Later, in macOS: plug the small charger in four times and see whether charging also cuts in and out there. If it doesn't, it is worth a report to Aurora (ask the person before posting).
 
 Powering a phone: the Mac was the power source for all 30 seconds. The phone showed that it was charging.
 
@@ -50,7 +50,7 @@ With the person, no extra gear:
 - Center Stage: why the tracking cuts in and out (`center-stage`, partial)
 - Choosing macOS as the startup disk and coming back (`nvram`)
 - Sound and adaptive sync on the external display (`display-audio`)
-- USB-C charging with a second charger (`usb-pd`, partial)
+- The small USB-C charger in macOS, and more than 60 W over USB-C (`usb-pd`, partial)
 
 Needs gear: a 4K TV, SD card, Thunderbolt device, USB keyboard at the boot menu.
 
@@ -73,6 +73,7 @@ Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 21:19 to 21:21: the MacBook's own power brick over USB-C holds on all three ports, 4 of 4 times.
 - 29 December, 21:08 to 21:17: several plug-ins of the small USB-C charger, right and left. Three held within 5 seconds; the others took 33 seconds or longer, or did not hold while measured. A phone on the other left port got power at the same time.
 - 29 December, 20:50 to 21:05: HDMI monitor up to 1080p at 144 Hz with two reconnects, both HDCP types, USB drive on all three ports. Center Stage tracking kept cutting in and out. The right USB-C port did not hold the charger.
 - 29 December, 20:43, lid closed for 28 seconds without sleep: microphone and fingerprint reader switch off and come back, and Touch ID unlocks the lock screen. See [the evidence](evidence/k116s/20261229-aurora27-lid-touchid.md).
