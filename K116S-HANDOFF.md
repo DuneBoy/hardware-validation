@@ -6,7 +6,7 @@ Updated 29 December 2026, evening, from the MacBook.
 
 ## Now: testing on the test kernel
 
-The restart worked and the boot loader kept the test version. The built-in keyboard and trackpad work. Next: touchscreen test, one sleep with the lid closed, the same checks again, then the undo below.
+The restart worked and the boot loader kept the test version. The built-in keyboard and trackpad work. The touchscreen, counters and `TNSz` all pass before sleep. Next: close the lid for about two minutes, open it, log in, and run the same checks again. Then record the results and do the undo below.
 
 **Undo** (then restart):
 
@@ -23,7 +23,7 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 
 | Issue | Fix | To check | Result |
 |---|---|---|---|
-| [linux#9105](https://github.com/aurora-silicon/linux/issues/9105) touchscreen | [#9116](https://github.com/aurora-silicon/linux/pull/9116), `c1bd48067d24` | Keyboard and trackpad first. Taps in the centre and all corners, dragging, pinching, then again after sleep | keyboard and trackpad work, touchscreen detected; touch itself not tested |
+| [linux#9105](https://github.com/aurora-silicon/linux/issues/9105) touchscreen | [#9116](https://github.com/aurora-silicon/linux/pull/9116), `c1bd48067d24` | Keyboard and trackpad first. Taps in the centre and all corners, dragging, pinching, then again after sleep | passes before sleep |
 | [linux#9106](https://github.com/aurora-silicon/linux/issues/9106) performance counters | [#9117](https://github.com/aurora-silicon/linux/pull/9117), `84990a9a2750` | `perf stat` on CPU 0, 6 and 12, before and after sleep. `aurora-diag suite` passes `cpu.pmu` | passes before sleep |
 | [linux#9107](https://github.com/aurora-silicon/linux/issues/9107) `TNSz` reads 1024 C | [#9118](https://github.com/aurora-silicon/linux/pull/9118), `9012413a39c7` | `TNSz` gives "No data available", other sensors normal. Suite passes `sensors.hwmon` | passes before sleep |
 
@@ -69,4 +69,5 @@ Needs a new issue: the kernel does not offer HDR on the built-in display ("not c
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, before sleep: guided touch test passes. 9 of 9 taps (centre, corners, edges), both diagonal drags, a pinch and five fingers at once. The graphics and Neural Engine tests give the same results as on the normal kernel.
 - 29 December, 20:17, after the restart: test kernel started by itself. Built-in keyboard and trackpad work. The text login was tiny: this test build has no 16x32 console font (`CONFIG_FONT_TER16x32`), so the console falls back to 8x16. The normal kernel has it.
