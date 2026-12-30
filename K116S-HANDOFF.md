@@ -72,6 +72,6 @@ Needs a new issue: the kernel does not offer HDR on the built-in display ("not c
 
 Newest first: time, what was done, what was seen.
 
-- 29 December, 20:28, after 5 minutes asleep with the lid closed: woke up, password typed on the built-in keyboard, touch test and all checks pass again.
+- 29 December, 20:28, after 5 minutes asleep with the lid closed: woke up, built-in keyboard and trackpad work, touch test and all checks pass again.
 - 29 December, before sleep: guided touch test passes. 9 of 9 taps (centre, corners, edges), both diagonal drags, a pinch and five fingers at once. The graphics and Neural Engine tests give the same results as on the normal kernel.
 - 29 December, 20:17, after the restart: test kernel started by itself. Built-in keyboard and trackpad work. The text login was tiny: this test build has no 16x32 console font (`CONFIG_FONT_TER16x32`), so the console falls back to 8x16. The normal kernel has it.
