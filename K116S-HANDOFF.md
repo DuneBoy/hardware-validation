@@ -2,9 +2,18 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 29 December 2026, evening, from the MacBook.
+Updated 30 December 2026, 1:00, from the MacBook.
 
-## Now: wait for reviews and a newer kernel
+## Now: restart, then test the encoder fix
+
+A fix for [linux#9158](https://github.com/aurora-silicon/linux/issues/9158) is written and built, but not tried on the encoder yet. Everything is on the MacBook only, in `~/code/ave-test` (built driver, scripts, `encoder-fix.patch`) and `~/code/aurora-linux` (branch `ave-h264-sps`). Nothing is posted.
+
+1. Restart normally into Aurora. The encoder driver can only be swapped before the encoder is first used, so no video recording or encoding before step 2.
+2. The person runs `sudo ~/code/ave-test/load.sh`. It must end with `OK`. Nothing is installed; the original driver returns on the next restart.
+3. `~/code/ave-test/test.sh` as the normal user. It must end with `ALL PASS`.
+4. A pull request needs the person's OK, a fork of `linux`, their own `Signed-off-by`, `**Tested:**` and `**Risk:**` lines, and no AI credits anywhere.
+
+## Also open: wait for reviews and a newer kernel
 
 Back in Aurora. The startup disk test is finished: both restarts worked by themselves. Posted with the person's OK:
 
