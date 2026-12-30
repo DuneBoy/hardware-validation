@@ -19,7 +19,7 @@ Found on the way:
 - `pcieport 0000:00:01.0: Unable to change power state from D3hot to D0` once, before the second of three sleeps.
 - Encoder: a bit rate change can't go above twice the starting rate unless a peak is set. Reported on #8967.
 
-**To finish on the MacBook:** the test kernel is removed (30 December). One restart is left, which tries the normal kernel's own hardware description (Stage 2) again. Unlock the disk as usual, then check that it was committed. No system update before that. If a restart fails: hold the power button until it turns off, then turn it on.
+**Finished on the MacBook:** the test kernel is removed and both restarts are done (30 December). It runs 7.4.0-aurora27 with that kernel's own hardware description (Stage 2) committed. No kernel errors or failed services. System updates are fine again.
 
 ## Also open: wait for reviews and a newer kernel
 
