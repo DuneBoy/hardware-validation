@@ -4,24 +4,11 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: restart into the normal kernel
+## Now: tests with the person at the MacBook
 
-The results are posted on [linux#9116](https://github.com/aurora-silicon/linux/pull/9116#issuecomment-8206189679), [#9117](https://github.com/aurora-silicon/linux/pull/9117#issuecomment-8206189955), [#9118](https://github.com/aurora-silicon/linux/pull/9118#issuecomment-8206190230) and, with install notes, [#9105](https://github.com/aurora-silicon/linux/issues/9105#issuecomment-8206190486).
+The normal kernel (`7.4.0-aurora27`) and its boot loader are back, and the login text is normal size. No restart is pending. The three pull requests have their hardware results and wait for the maintainers.
 
-The test kernel is removed, and the boot loader from before the test is ready to be tried on the next start.
-
-1. Restart the MacBook normally and log in.
-2. `uname -r` should say `7.4.0-aurora27`, and the login text should be normal size again. The touchscreen stops working until Aurora ships the fix; that is expected.
-3. Open Claude Code on the MacBook again. It checks that the restored boot loader was kept.
-
-If the Mac does not start, hold the power button until it turns off, then turn it on.
-
-**After the restart, the MacBook session:** repeats the checks below on the normal kernel and records them, then runs a local processor speed test.
-
-- 6 GHz Wi-Fi: 59 channels enabled for passive scanning, but no 6 GHz network in range (11 networks on 2.4 GHz, 14 on 5 GHz), so no connection test.
-- Wi-Fi 7: the driver offers no EHT or 320 MHz.
-- Thread: no radio interface appears.
-- Secure Boot is off and there is no TPM device. The device security check needs the `fwupd` package.
+Next, in the MacBook session: microphone and fingerprint reader with the lid closed, Touch ID at the lock screen, then Center Stage. After that, macOS and back, which needs the desktop again.
 
 ## What the test kernel was for
 
@@ -44,6 +31,7 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 - First results: merged in [hardware-validation#374](https://github.com/aurora-silicon/hardware-validation/pull/374).
 - Test kernel: touchscreen, CPU counters and `TNSz` pass. See [the evidence](evidence/k116s/20261229-test-k116s-1.md). Not in a pull request yet.
 - On this branch, not in a pull request yet: Neural Engine, ray tracing and mesh shaders, power modes (working); cooperative matrix, storage speed, NFC, SME (partial). See [the evidence](evidence/k116s/20261229-aurora27-compute-storage.md).
+- On this branch: 6 GHz Wi-Fi (partial, no such network in range), Wi-Fi 7 and Thread (not supported yet), and local processor speed. See [the evidence](evidence/k116s/20261229-aurora27-radios-cpu.md).
 
 ## Still to test
 
@@ -74,6 +62,7 @@ Needs a new issue: the kernel does not offer HDR on the built-in display ("not c
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 20:37, after removing the test kernel and restarting: normal kernel started, login text normal size again.
 - 29 December, 20:28, after 5 minutes asleep with the lid closed: woke up, built-in keyboard and trackpad work, touch test and all checks pass again.
 - 29 December, before sleep: guided touch test passes. 9 of 9 taps (centre, corners, edges), both diagonal drags, a pinch and five fingers at once. The graphics and Neural Engine tests give the same results as on the normal kernel.
 - 29 December, 20:17, after the restart: test kernel started by itself. Built-in keyboard and trackpad work. The text login was tiny: this test build has no 16x32 console font (`CONFIG_FONT_TER16x32`), so the console falls back to 8x16. The normal kernel has it.
