@@ -4,36 +4,20 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: macOS and back
+## Now: restart from macOS back to Aurora
 
-The person is at the MacBook and follows these steps with the desktop session. It can't see the MacBook, so go one step at a time, ask what is on the screen, and write the answers under "Reports".
+macOS started by itself, and the small charger is tested there. What is left is the way back (`nvram`). `boot-volume`, read in macOS, still points to the Aurora volume, so the restart should come back to Aurora by itself.
 
-**What it tests:** the startup disk (`nvram`), and whether the small USB-C charger also cuts in and out in macOS (`usb-pd`).
+1. Connect MagSafe or the power brick. **Don't install macOS updates.**
+2. Choose Apple menu > Restart. **Hands off the keyboard and power button.**
+3. Report: did Aurora start by itself, without the startup options?
+4. Log in to Aurora, open Claude, and say "I'm back". The MacBook session pulls first, then records `nvram` and runs `tools/hv check` (not run in macOS, PyYAML is missing there).
 
-**How it is set up:** `aurora-bless --next --set-boot-macos` picks macOS for one start only. Aurora stays the normal choice, so the restart after that should come back by itself. The script keeps a copy of the startup settings on the MacBook and stops if anything looks wrong.
-
-1. Save open work. Connect MagSafe or the power brick.
-2. On the MacBook, in the terminal tab "Restart into macOS": use the finger or the password. Check that it says `after: normal:` with Aurora and `after: next:` with macOS (usually "Macintosh HD"). Press Enter. The Mac restarts.
-3. **Hands off the keyboard and power button.** Report: did macOS start by itself?
-4. Log in. **Don't install macOS updates**, also if a window offers them.
-5. Unplug MagSafe and the brick, so that no charger is connected. Open Terminal (Command + Space, type `Terminal`, press Return) and paste:
-
-   ```
-   for i in {1..480}; do echo "$(date +%T) $(pmset -g batt | head -1)"; sleep 0.5; done | uniq -f1
-   ```
-
-   It prints a line only when the power source changes, and stops after about 4 minutes.
-6. Plug the **small charger** in and leave it for 45 seconds, then unplug it for 5 seconds. Do this four times: right, right, left, left.
-   - Good: one "AC Power" line per plug-in and one "Battery Power" line per unplug, 8 changes in all.
-   - The same fault as in Aurora: the lines keep switching while nobody touches the plug.
-   - Report the number of changes, or read the lines out.
-7. Reconnect MagSafe or the brick. Choose Apple menu > Restart. Hands off again.
-8. Report: did Aurora start by itself, without the startup options?
-9. Log in to Aurora, open Claude, and say "I'm back". The desktop session pushes its reports first; the MacBook session pulls.
+**Small charger in macOS:** 4 of 4 plug-ins held 20 V at once, without the loop seen in Aurora. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). It is worth a report to Aurora: ask the person before posting. Also ask whether the cable was the same as in the Aurora runs.
 
 **If something goes wrong**
 
-- macOS starts again in step 8: hold the power button until startup options appear, pick Aurora, press Return. Report it; it is a useful result.
+- macOS starts again: hold the power button until startup options appear, pick Aurora, press Return. Report it; it is a useful result.
 - A black screen for more than two minutes: hold the power button until the Mac turns off, then hold it again until startup options appear, and pick Aurora.
 - "macOS needs to be reinstalled": don't reinstall. See [the guide](K116S-GUIDE.md).
 
@@ -70,9 +54,9 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 With the person, no extra gear:
 
 - Center Stage: why the tracking cuts in and out (`center-stage`, partial)
-- Choosing macOS as the startup disk and coming back (`nvram`)
+- Coming back from macOS (`nvram`; the way there worked)
 - Sound and adaptive sync on the external display (`display-audio`)
-- The small USB-C charger in macOS, and more than 60 W over USB-C (`usb-pd`, partial)
+- More than 60 W over USB-C (`usb-pd`, partial)
 
 Needs gear: a 4K TV, SD card, Thunderbolt device, USB keyboard at the boot menu.
 
@@ -95,6 +79,8 @@ Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 21:36 to 21:40, macOS 27.3.1: small USB-C charger plugged in twice on the right and twice on the left next to MagSafe. 20 V held at once every time, until it was unplugged.
+- 29 December, 21:30, restart from Aurora with macOS chosen for one start: macOS started by itself, without the startup options.
 - 29 December, 21:25, lid closed for about 70 seconds with a deep sleep: raw microphones silent, files intact, everything back after opening. See [the evidence](evidence/k116s/20261229-aurora27-lid-storage.md).
 - 29 December, 21:22 to 21:24: wired headphones plugged in and out twice, sound follows each time.
 - 29 December, 21:19 to 21:21: the MacBook's own power brick over USB-C holds on all three ports, 4 of 4 times.
