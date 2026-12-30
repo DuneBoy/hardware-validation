@@ -4,26 +4,26 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: remove the test kernel and restart
+## Now: restart into the normal kernel
 
 The results are posted on [linux#9116](https://github.com/aurora-silicon/linux/pull/9116#issuecomment-8206189679), [#9117](https://github.com/aurora-silicon/linux/pull/9117#issuecomment-8206189955), [#9118](https://github.com/aurora-silicon/linux/pull/9118#issuecomment-8206190230) and, with install notes, [#9105](https://github.com/aurora-silicon/linux/issues/9105#issuecomment-8206190486).
 
-1. Run the undo below on the MacBook, then restart.
+The test kernel is removed, and the boot loader from before the test is ready to be tried on the next start.
+
+1. Restart the MacBook normally and log in.
 2. `uname -r` should say `7.4.0-aurora27`, and the login text should be normal size again. The touchscreen stops working until Aurora ships the fix; that is expected.
-3. Leave the Mac on for a few minutes, so the boot loader keeps the restored version. Then open Claude Code on the MacBook again.
+3. Open Claude Code on the MacBook again. It checks that the restored boot loader was kept.
 
 If the Mac does not start, hold the power button until it turns off, then turn it on.
 
-**Undo** (then restart):
+**After the restart, the MacBook session:** repeats the checks below on the normal kernel and records them, then runs a local processor speed test.
 
-```sh
-sudo pacman -R linux-aurora-test-k116s
-sudo update-aura
-```
+- 6 GHz Wi-Fi: 59 channels enabled for passive scanning, but no 6 GHz network in range (11 networks on 2.4 GHz, 14 on 5 GHz), so no connection test.
+- Wi-Fi 7: the driver offers no EHT or 320 MHz.
+- Thread: no radio interface appears.
+- Secure Boot is off and there is no TPM device. The device security check needs the `fwupd` package.
 
-After one good test start, the normal kernel also uses the test hardware description until this undo is done.
-
-## What the test kernel is for
+## What the test kernel was for
 
 One kernel with three fixes, from [release test-k116s-1](https://github.com/aurora-silicon/linux/releases/tag/test-k116s-1), commit `1e438e3950f1`.
 
