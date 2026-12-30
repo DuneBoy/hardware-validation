@@ -12,7 +12,7 @@ Done in this round: lid, microphone, Touch ID, HDMI, HDCP, the USB drive and Cen
 
 **In progress: USB-C charging.** The Mac often gets 20 V, loses it 0.6 seconds later and tries again, on both sides, for anything from 2 to 80 seconds. It isn't the direction of the plug or a loose plug. See [the evidence](evidence/k116s/20261229-aurora27-usb-c-charging.md). Next: the same four plug-ins with the MacBook's own power brick and a USB-C to USB-C cable; the steps show in a list on the screen. If the brick settles every time, the small charger is the likely cause. If it doesn't, write a report for Aurora (ask the person before posting). In macOS later, try the small charger there too.
 
-Powering a phone: the Mac was the power source for all 30 seconds. The person still has to say whether the phone showed it was charging.
+Powering a phone: the Mac was the power source for all 30 seconds. The phone showed that it was charging.
 
 After that: wired headphones unplugging, one lid sleep with a file check, an SD card. The LG monitor has no speakers or headphone jack, so sound over HDMI needs another display. Then macOS and back, which needs the desktop again.
 
