@@ -2,22 +2,22 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, after testing the 16-fix kernel, from the MacBook.
+Updated 30 December 2026, after posting the results of the 16-fix kernel, from the MacBook.
 
-## Now: 16 open linux pull requests tested in one kernel, results not posted
+## Now: 16 open linux pull requests tested in one kernel, 11 results posted
 
-`7.4.0-aurora27.batch16`: linux `main` `cbc63452c8` with 16 heads merged unchanged. No fix failed a test. **Nothing is posted. Posting needs the person's OK, and the heads have to be checked again first.** Drafts are on the MacBook in `~/code/k116s-drafts/batch16`.
+`7.4.0-aurora27.batch16`: linux `main` `cbc63452c8` with 16 heads merged unchanged. No fix failed a test. The 11 results that work here are posted as comments on the pull requests, with the person's OK. Texts and links: `~/code/k116s-drafts/batch16` on the MacBook. If a head changes, its result counts for the old one only.
 
 | Result | Pull requests |
 |---|---|
-| Works here, draft ready | #8666 sensors, #8643 PCIe power saving, #9166 Wi-Fi, #5704 Neural Engine messages, #9015 CPU idle, #8967 encoder, #8917 still picture, #9109 sleep message, #8654 microphones, #8001 old test files, #8098 charger details (same after a replug) |
-| Nothing broke, but the fix itself was not exercised | #9090 (this Mac shows no bad temperature), #7110 (#8967 replaces its case here), #9186 (needs a frame that fails in the driver), #7943 (needs a stuck GPU queue), #7363 (needs a power and frame time comparison) |
+| Works here, posted | #8666 sensors, #8643 PCIe power saving, #9166 Wi-Fi, #5704 Neural Engine messages, #9015 CPU idle, #8967 encoder, #8917 still picture, #9109 sleep message, #8654 microphones, #8001 old test files, #8098 charger details (same after a replug) |
+| Nothing broke, but the fix itself was not exercised. Not posted: each already has a result from another Mac | #9090 (this Mac shows no bad temperature), #7110 (#8967 replaces its case here), #9186 (needs a frame that fails in the driver), #7943 (needs a stuck GPU queue), #7363 (needs a power and frame time comparison) |
 
 Found on the way:
 
 - At startup, one speaker amplifier (`tas2764 3-003c`, Right Woofer 2) logged `bad TDM clock` 10 times in 0.2 s, then never again. None of the 16 touches that driver, so probably `main`. Not on aurora27. The speakers stay locked.
 - `pcieport 0000:00:01.0: Unable to change power state from D3hot to D0` once, before the second of three sleeps.
-- Encoder: a bit rate change can't go above twice the starting rate unless a peak is set. In the draft for #8967.
+- Encoder: a bit rate change can't go above twice the starting rate unless a peak is set. Reported on #8967.
 
 **To finish on the MacBook:** restart (the normal kernel starts), run `sudo ~/code/aurora-batch16-build/remove.sh`, restart once more. Until then no system update, because the boot partition is nearly full. If a restart fails: hold the power button until it turns off, then turn it on.
 
