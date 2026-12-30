@@ -464,7 +464,8 @@ features:
     note: 'Apple''s power brick at 60 W: charging holds within 5 s on all three ports,
       4 of 4. A small 45 W charger often loses the 20 V contract in a loop first:
       3 of 8 plug-ins held within 5 s, others took 33 to 80 s or did not hold while
-      measured; not compared with macOS. Charges a phone. More than 60 W not tested'
+      measured. In macOS the same charger held at once, 4 of 4. Charges a phone. More
+      than 60 W not tested'
     state: partial
   video:
     aura: 1.0.0b23.2-2-gf9939cd4

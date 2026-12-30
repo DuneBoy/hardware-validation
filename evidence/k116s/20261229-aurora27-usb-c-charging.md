@@ -55,7 +55,34 @@ The MacBook's own power brick over a USB-C to USB-C cable, which gave 20 V at 3 
 
 Four of four held, and the battery charged at about 48 W on the last port. The causes `0x100008000` and `0x100000000` did not appear in any of these runs.
 
-So the loop belongs to the small charger or its cable, together with this Mac. Not known: whether that charger does the same in macOS, and whether its cable matters (the cable was not kept the same on purpose). More than 60 W over USB-C was not tested.
+So under Aurora the loop belongs to the small charger or its cable, together with this Mac. Whether the cable matters is not known (it was not kept the same on purpose). More than 60 W over USB-C was not tested.
+
+## The small charger in macOS
+
+The same evening on the same Mac: macOS 27.3.1 (`26C91`), system firmware `20457.61.4`, MagSafe unplugged, battery at 93%. macOS writes the same SMC messages to its system log (`log show`), so the two can be compared line by line. Power source and adapter were also read about four times a second.
+
+| Time | Port | From the first 5 V to 20 V | 20 V held until unplugged |
+|---|---|---|---|
+| 21:36:06 | right (`Port-USB-C@3`) | 0.2 s | 46 s |
+| 21:36:59 | right | 0.1 s | 52 s |
+| 21:38:06 | left, next to MagSafe (`Port-USB-C@1`) | 0.1 s | 50 s |
+| 21:39:03 | left, next to MagSafe | 0.1 s | 52 s |
+
+Four of four settled at once, and 20 V was never lost. The power source changed eight times in all: once for each plug-in and once for each unplug. Each of the two ports counted two connections.
+
+```text
+21:38:05.957 Elec Cause 0x0
+21:38:05.957 WinIdx 0 ... pdo-1 14250mW 5000mV 3000mA
+21:38:06.058 Elec Cause 0x0
+21:38:06.058 WinIdx 0 ... pdo4 45000mW 20000mV 2250mA
+21:38:06.545 Elec Cause 0x4000008020
+21:38:06.546 WinIdx 0 ... pdo4 45000mW 20000mV 2250mA
+```
+
+- The charger offers the same list in macOS, and the SMC chooses the same 20 V at 2.25 A.
+- The causes from the loop, `0x100008000` and `0x100000000`, never appear. Under Aurora even the quick plug-ins went through the loop once or twice.
+- This points to how Aurora handles this charger, rather than to a faulty charger or port.
+- Limits: four plug-ins, two of the three ports, and it was not confirmed that the cable was the same one as in the Aurora runs.
 
 ## Powering a phone
 
