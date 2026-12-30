@@ -16,9 +16,9 @@ Powering a phone: the Mac was the power source for all 30 seconds. The phone sho
 
 Wired headphones: done, sound moves to the jack and back.
 
-**Now running: one lid close** (raw microphone silence, then deep sleep with a file check). The person closes the lid, waits about a minute, opens it and logs in. The MacBook session records the result when it is back. If it isn't back, the numbers are in the output of `lid_all.py` on the MacBook.
+Lid close: done. The raw microphones are silent with the lid closed, files survive deep sleep, and TRIM works.
 
-Next: an SD card if there is one, then macOS and back, which needs the desktop. TRIM requests reach the drive, but only 22 MB so far, so TRIM isn't settled. The LG monitor has no speakers or headphone jack, so sound over HDMI needs another display.
+Next: an SD card if there is one, then macOS and back (`nvram`), which needs the desktop and two restarts. In macOS, also plug the small USB-C charger in four times. The LG monitor has no speakers or headphone jack, so sound over HDMI needs another display.
 
 ## What the test kernel was for
 
@@ -50,7 +50,6 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 
 With the person, no extra gear:
 
-- Raw microphone silence with the lid closed, at the next lid close (`mic-lid-disconnect`)
 - Center Stage: why the tracking cuts in and out (`center-stage`, partial)
 - Choosing macOS as the startup disk and coming back (`nvram`)
 - Sound and adaptive sync on the external display (`display-audio`)
@@ -77,6 +76,7 @@ Ready to file, needs the person's OK: H.264 constant-quality encoding leaves SPS
 
 Newest first: time, what was done, what was seen.
 
+- 29 December, 21:25, lid closed for about 70 seconds with a deep sleep: raw microphones silent, files intact, everything back after opening. See [the evidence](evidence/k116s/20261229-aurora27-lid-storage.md).
 - 29 December, 21:22 to 21:24: wired headphones plugged in and out twice, sound follows each time.
 - 29 December, 21:19 to 21:21: the MacBook's own power brick over USB-C holds on all three ports, 4 of 4 times.
 - 29 December, 21:08 to 21:17: several plug-ins of the small USB-C charger, right and left. Three held within 5 seconds; the others took 33 seconds or longer, or did not hold while measured. A phone on the other left port got power at the same time.
