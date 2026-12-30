@@ -82,7 +82,8 @@ Four of four settled at once, and 20 V was never lost. The power source changed 
 - The charger offers the same list in macOS, and the SMC chooses the same 20 V at 2.25 A.
 - The causes from the loop, `0x100008000` and `0x100000000`, never appear. Under Aurora even the quick plug-ins went through the loop once or twice.
 - This points to how Aurora handles this charger, rather than to a faulty charger or port.
-- Limits: four plug-ins, two of the three ports, and it was not confirmed that the cable was the same one as in the Aurora runs.
+- The cable was the same one as in the Aurora runs with this charger, as the tester reports.
+- Limits: four plug-ins, two of the three ports.
 
 ## Powering a phone
 
