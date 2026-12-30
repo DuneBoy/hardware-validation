@@ -4,24 +4,9 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 29 December 2026, evening, from the MacBook.
 
-## Now: restart into the test kernel
+## Now: testing on the test kernel
 
-The MacBook is ready and has not been restarted yet. The person does this while talking to the session on the desktop.
-
-1. Save open work. Plug in the charger, and a USB keyboard if there is one.
-2. Restart normally. The Mac starts the test kernel once, by itself. There is no menu to catch.
-3. At the login, try the **built-in keyboard and trackpad** before anything else.
-4. Run `uname -r`. It should say `7.4.0-aurora-ci`.
-5. Open Claude Code on the MacBook again. It runs the checks below.
-
-**If something goes wrong**
-
-| What happens | What to do |
-|---|---|
-| Doesn't start, or the screen stays black | Hold the power button until it turns off, then turn it on. It should start the normal kernel |
-| Built-in keyboard and trackpad are frozen | Use a USB keyboard, or SSH if it is set up. Run the undo step below, then restart |
-| `uname -r` says `7.4.0-aurora27` | It started the normal kernel. Don't try again yet, tell the MacBook session |
-| Restarts by itself after about 12 minutes | The boot loader's safety timer: it did not accept the test version. Not a crash |
+The restart worked and the boot loader kept the test version. The built-in keyboard and trackpad work. Next: touchscreen test, one sleep with the lid closed, the same checks again, then the undo below.
 
 **Undo** (then restart):
 
@@ -38,9 +23,9 @@ One kernel with three fixes, from [release test-k116s-1](https://github.com/auro
 
 | Issue | Fix | To check | Result |
 |---|---|---|---|
-| [linux#9105](https://github.com/aurora-silicon/linux/issues/9105) touchscreen | [#9116](https://github.com/aurora-silicon/linux/pull/9116), `c1bd48067d24` | Keyboard and trackpad first. Taps in the centre and all corners, dragging, pinching, then again after sleep | not tested |
-| [linux#9106](https://github.com/aurora-silicon/linux/issues/9106) performance counters | [#9117](https://github.com/aurora-silicon/linux/pull/9117), `84990a9a2750` | `perf stat` on CPU 0, 6 and 12, before and after sleep. `aurora-diag suite` passes `cpu.pmu` | not tested |
-| [linux#9107](https://github.com/aurora-silicon/linux/issues/9107) `TNSz` reads 1024 C | [#9118](https://github.com/aurora-silicon/linux/pull/9118), `9012413a39c7` | `TNSz` gives "No data available", other sensors normal. Suite passes `sensors.hwmon` | not tested |
+| [linux#9105](https://github.com/aurora-silicon/linux/issues/9105) touchscreen | [#9116](https://github.com/aurora-silicon/linux/pull/9116), `c1bd48067d24` | Keyboard and trackpad first. Taps in the centre and all corners, dragging, pinching, then again after sleep | keyboard and trackpad work, touchscreen detected; touch itself not tested |
+| [linux#9106](https://github.com/aurora-silicon/linux/issues/9106) performance counters | [#9117](https://github.com/aurora-silicon/linux/pull/9117), `84990a9a2750` | `perf stat` on CPU 0, 6 and 12, before and after sleep. `aurora-diag suite` passes `cpu.pmu` | passes before sleep |
+| [linux#9107](https://github.com/aurora-silicon/linux/issues/9107) `TNSz` reads 1024 C | [#9118](https://github.com/aurora-silicon/linux/pull/9118), `9012413a39c7` | `TNSz` gives "No data available", other sensors normal. Suite passes `sensors.hwmon` | passes before sleep |
 
 The pull requests wait for a line with their commit, the Mac and the result.
 
@@ -84,4 +69,4 @@ Needs a new issue: the kernel does not offer HDR on the built-in display ("not c
 
 Newest first: time, what was done, what was seen.
 
-- (none yet)
+- 29 December, 20:17, after the restart: test kernel started by itself. Built-in keyboard and trackpad work. The text login was tiny: this test build has no 16x32 console font (`CONFIG_FONT_TER16x32`), so the console falls back to 8x16. The normal kernel has it.
