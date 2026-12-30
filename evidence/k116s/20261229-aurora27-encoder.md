@@ -50,6 +50,12 @@ ffmpeg -vaapi_device /dev/dri/renderD128 -f lavfi -i testsrc2=s=1920x1080:r=30:d
 - Direct V4L2 without VAAPI does the same: 4 of 90 buffers are affected, and 2 of 3 keyframes have no SPS.
 - Not seen with H.264 VBR at 8, 20 and 50 Mbit/s, H.264 constant quality on clean video, or HEVC in the modes tried.
 
-Possible cause, from reading the source and not traced: `ave_find_params()` in `ave-sess.c` takes the first `00 00 01` followed by an SPS type byte in the firmware's metadata, and a statistics counter can look the same.
+Likely cause: `ave_find_params()` in `ave-sess.c` takes the first `00 00 01` followed by an SPS type byte in the firmware's metadata, and a table of counters there can look the same. In all four affected buffers the bytes after `00 00 01` start like this:
+
+```text
+07 00 00 75 08 00 00 90 09 00 00 5e 0a 00 00 35 09 00 00
+```
+
+Read as 32-bit numbers from the `01` on, that is 0x701, 0x875, 0x990, 0xa5e and 0x935 (one buffer has other values of the same size). The real SPS in the first keyframe starts with `27 64 00 28`. The driver itself was not traced.
 
 Once, a constant-quality encode of noisier video ended with an I/O error while two other encodes were running. It worked when run alone and was not investigated.
