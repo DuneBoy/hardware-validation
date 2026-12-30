@@ -1,5 +1,15 @@
 # Status for k116s. Edit with tools/hv set; history: git log -p status/k116s.yml
 features:
+  ane:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
+    kernel: ec75a78e4884
+    note: 120 denoising frames at 1920x1080 on the engine, 4.3 ms each, noise clearly
+      reduced, same output in 3 runs, no errors. Not compared with a reference result
+      for the same model
+    state: working
   av1:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -132,6 +142,26 @@ features:
     note: 1620 MHz reached and 99% busy for 18 s with a Vulkan compute filter, GLES
       compute smoke test passes. No 3D program run
     state: working
+  gpu-neural:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
+    kernel: ec75a78e4884
+    note: VK_KHR_cooperative_matrix offers 29 configurations; a float16 8x8x8 multiply-add
+      is correct. Other types, speed and whether the accelerators did the work not
+      checked
+    state: partial
+  gpu-rt-mesh:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
+    kernel: ec75a78e4884
+    note: 'Own Vulkan test against values worked out on the CPU: 65536 ray queries
+      and 128 mesh shader triangles, 0 wrong. Ray tracing pipelines and the CTS not
+      run'
+    state: working
   headphones:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -193,6 +223,14 @@ features:
     note: 'From the suite: mte, mtefar and mtestoreonly advertised. No program using
       it was run'
     state: working
+  nfc:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
+    kernel: ec75a78e4884
+    note: Controller found (NCI 1.0, firmware 45010160) and parked off. No tag read
+    state: partial
   notch:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -207,10 +245,10 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
     kernel: ec75a78e4884
-    note: 1.27 GB file copied and compared, identical. Throughput, TRIM and flush
-      across sleep not tested
+    note: About 11 GB/s write and 13 GB/s read, 48 GB of random data read back correctly.
+      TRIM and flush across sleep not tested
     state: partial
   perf-pmu:
     aura: 1.0.0b23.2-2-gf9939cd4
@@ -225,10 +263,11 @@ features:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
     date: '2026-12-29'
-    evidence: evidence/k116s/20261229-arch-minimal.md
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
     kernel: ec75a78e4884
-    note: All three profiles switch and read back; their effect was not measured
-    state: partial
+    note: 'On battery with 6 busy threads: power-saver is about 40% slower and draws
+      about half the power. Performance and balanced measured the same'
+    state: working
   prores:
     aura: 1.0.0b23.2-2-gf9939cd4
     by: DuneBoy
@@ -299,6 +338,15 @@ features:
     note: TNSz reads 1024 C, the other sensors look normal. Fans work, but from a
       standstill they first turn about 10 s into full load, with the chip already
       past 95 C
+    state: partial
+  sme:
+    aura: 1.0.0b23.2-2-gf9939cd4
+    by: DuneBoy
+    date: '2026-12-29'
+    evidence: evidence/k116s/20261229-aurora27-compute-storage.md
+    kernel: ec75a78e4884
+    note: 'Off by default (linux#6008): no SME in AT_HWCAP2, prctl returns EINVAL.
+      Not tried switched on'
     state: partial
   speakers:
     aura: 1.0.0b23.2-2-gf9939cd4
