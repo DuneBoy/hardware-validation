@@ -1,4 +1,4 @@
-# K116s: USB-C charging often takes a long time to settle
+# K116s: USB-C charging settles quickly with Apple's charger, slowly with a small one
 
 29 December 2026, MacBook Pro 16-inch M5 Pro (`Mac17,12`), Arch Linux ARM Minimal with Hyprland 0.57.2.
 
@@ -6,7 +6,7 @@
 - One small USB-C charger: 5, 9, 12 and 15 V at 3 A, 20 V at 2.25 A (45 W), and two programmable ranges. MagSafe unplugged, battery at 91%
 - "Settled" means `tps6598x-source-psy-*/online` = 1 at 20 V for at least 8 seconds without a break, unless the table says otherwise
 
-## Result
+## Small charger
 
 Once it settles, charging is fine: 20 V, about 2.4 to 2.7 A and up to 35 W into the battery, with no break in 20 seconds. Until then the 20 V contract is made and lost over and over, the battery drains, and `macsmc-ac` reads 0.
 
@@ -42,7 +42,20 @@ The same steps repeat about every 1.9 seconds. The SMC chooses 20 V and loses it
 - The even timing speaks against a loose plug.
 - [linux#8854](https://github.com/aurora-silicon/linux/issues/8854) (J714c, through a hub) looks similar, but its cause values differ (`0x208000`, `0x200000`, `0x80000`), and there is no hub here.
 
-Not known: whether another charger does this too, and whether macOS does with this one. So the cause may be the Mac, Aurora or this charger.
+## Apple's power brick
+
+The MacBook's own power brick over a USB-C to USB-C cable, which gave 20 V at 3 A (60 W):
+
+| Time | Port | Time until it settled |
+|---|---|---|
+| 21:19 | right (`2-0c`) | 5.0 s, 20 V lost once |
+| 21:20 | right | 0.4 s |
+| 21:20 | left (`1-0c`) | 0.4 s |
+| 21:20 | other left (`1-0a`) | at once |
+
+Four of four held, and the battery charged at about 48 W on the last port. The causes `0x100008000` and `0x100000000` did not appear in any of these runs.
+
+So the loop belongs to the small charger or its cable, together with this Mac. Not known: whether that charger does the same in macOS, and whether its cable matters (the cable was not kept the same on purpose). More than 60 W over USB-C was not tested.
 
 ## Powering a phone
 
