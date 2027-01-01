@@ -4,7 +4,7 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Now: testing video on its own display layer
+## Now: video on its own display layer, pull request open
 
 `linux-aurora-videotest` = this morning's test kernel + the driver part of #8863 + `<1 1 1 0>` for K116s, touchscreen left out on purpose. Source: branch `k116s-video-test` in `~/code/aurora-main0101`. Built and packaged, not started yet. Install: `sudo ~/code/video-underlay/kernel/install.sh`; undo: `remove.sh` next to it, then one more restart.
 
@@ -16,7 +16,7 @@ Before the restart, on the normal kernel and desktop, charging: mpv drawn by the
 
 **Result, 1 January, on battery:** video in a window 9.3 to 9.7 W drawn by the graphics chip, 6.5 to 6.7 W on its own layer, empty 4.6 to 4.7 W. Pointer, three layers, screen off/on and resizing pass. Without touch the idle drain is gone (linux#9492). Pull request commit: branch `dts/k116s-overlay` in `~/code/aurora-k116s-overlay`, drafts in `~/code/k116s-drafts/video-layer/`. Nothing posted. The picture looked right to Sammy, also after sleep.
 
-**Solved, 15:05:** the layer stops being used after locking with hyprlock, also without sleep, until the desktop is started again. A new desktop session on the same kernel, after the same deep sleep, uses it again, so the kernel change is fine and the bug is in the desktop patches (omacom/omarchy-pkgs#6340). Drafts ready, not posted: `pr.md` and `hyprland-6340.md` in `~/code/k116s-drafts/video-layer/`, `followup.md` in `touch-power/`.
+**Solved, 15:05:** the layer stops being used after locking with hyprlock, also without sleep, until the desktop is started again. A new desktop session on the same kernel, after the same deep sleep, uses it again, so the kernel change is fine and the bug is in the desktop patches (omacom/omarchy-pkgs#6340). Posted on 1 January: aurora-silicon/linux#9494 (kernel), a comment with the lock bug on omacom/omarchy-pkgs#6340, and the touch follow-up on aurora-silicon/linux#9492. After the next restart (normal kernel): `sudo ~/code/video-underlay/kernel/remove.sh`, then one more restart.
 
 **To do after the restart:** layers in `modetest -M apple -p`, video in a window with and without the layer (power), cursor on top, screen off and on, deep sleep, camera indicator. Also run `~/code/battery-test/find.py`: this kernel has everything but touch, so it shows whether touch caused the 1.1 W (linux#9492).
 
