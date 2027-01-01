@@ -2,25 +2,36 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 1 January 2027, right before the restart into 7.4.0-aurora29, from the MacBook.
+Updated 1 January 2027, before the restart into the January 3 preview test kernel, from the MacBook.
 
-## Now: check 7.4.0-aurora29 after the restart
+## Now: one start of `7.4.0-aurora29.jan3test`, then the speaker checks
 
-The update from aurora27 installed on 1 January (kernel, graphics, speakerguardd-v2 `-49`, FEX, Steam). It ran while the temporary speaker unlock was in place, so pacman could not replace `/usr/share/speakerguardd/gate.json` ("Device or resource busy"). Fix: `speakertest.py undo`, then reinstall `speakerguardd-v2`. Check with `pacman -Qkk speakerguardd-v2` (0 altered files).
+Everything is built. Nothing is installed until the person runs `sudo ~/code/aurora-jan3-build/install.sh`. It locks the speakers, installs the newest speakerguardd (`8c47614e`, as `-49.1`) and the test kernel next to the normal one, and sets that kernel to start **once**. The restart after that starts normal aurora29. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`.
 
-There was no room on the EFI partition to keep aurora27 as a second boot entry.
+The kernel is Aurora's next release branch (`release/7.4-jan3-20270103`, `578761bcedbb`) plus ten fixes from `main`: #9176 speaker sleep, #9116 touchscreen, #9117 CPU counters, #8643 PCIe link power saving, and for battery #7700, #9015, #7464, #7639, #7638, #7427. #9118 (`TNSz`) did not apply and is left out.
 
-After the restart check: kernel version, Stage 2 trial committed, Wi-Fi, Bluetooth, keyboard, trackpad, sleep, no failed services, and that the speaker test script works with `-49`. **aurora29 does not have** the touchscreen (linux#9116), CPU counters (#9117), `TNSz` (#9118), the Wi-Fi link power saving (#8643) or the speaker sleep fix (#9176). All are merged into `main`.
+If it does not start: hold the power button, start again, and the normal kernel comes up.
 
-## Also now: the speaker review
+After the restart, in this order:
 
-[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50) to Aurora's approved speaker list, at `ad8e4eeb`. The review bot approved it on 1 January. DjDeveloperr holds it for a maintainer's sign-off: raw logs, the packaged `2be6c183` against current `main`, sleep, and K116c.
+1. Keyboard, trackpad, Wi-Fi, touchscreen, no failed services.
+2. `sudo ~/code/speaker-test/speakertest.py unlock`, then music at a low level, and change the volume: is the crackle gone?
+3. Lid closed for a few minutes with the speakers unlocked, then music again. No amplifier faults and no `bad TDM clock` in the kernel log.
+4. Idle power against aurora29: 5.6 W on an empty desktop at the same brightness.
 
-A reply is drafted but **not posted**, it needs the person's OK: `~/code/speaker-test/reply-534-2.md`, with cleaned logs in `logs-534`. Sleep with the speakers on was tested by chance: 5 h 41 min, then about 30 minutes of playback without a fault, on aurora27 with `-48`. No dark wake happened, so speakerguardd#533 stays open. A rerun on `main` would need a build: the sound code changed (#511), and package `-49` (`aada1a35`) does not have that change.
+Known: one speaker package test, `test_login_race_between_provision_and_marker_reconciles_and_switches`, fails on `main` and also on the source of the already installed `-49`. The package was built without its tests for that reason. The other 202 pass.
 
-**A restart locks the speakers.** `sudo ~/code/speaker-test/speakertest.py unlock` turns them on with protection until the next restart, and `undo` locks them. Apps that are already open need a restart after either one. Run `undo` or restart before a system update.
+## The speaker review
 
-The script, its results and the branch `gate/aid50-k116s` are in `~/code/speaker-test` on the MacBook. The branch is also on the speakerguardd fork.
+[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50), at `ad8e4eeb`. On 1 January RyanTheTide called the loud run solid and asked for two things before merging: a sleep and wake with the speakers on, on a kernel with linux#9176, and a short check on current speakerguardd. `k116c` in `denied_boards` until an M5 Max owner tests is fine with them. The steps above are those two checks.
+
+**The reply is on hold: the person said not to post yet.** `~/code/speaker-test/reply-534-2.md` is an old draft and has to be rewritten after the checks.
+
+A restart locks the speakers. `unlock` turns them on with protection until the next restart, `undo` locks them. Apps that are already open need a restart after either one. Run `undo` or restart before a system update.
+
+## aurora29
+
+Checked after its restart: healthy, and the unlock works with `-49`. Sleep on it is not tested. The trackpad's finger-lift fix is installed and confirmed by the person.
 
 ## Battery
 
