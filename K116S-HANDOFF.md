@@ -4,9 +4,9 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Next (1 January, 18:45): post the retest, then remove the test kernel
+## Next (1 January, 18:45): post the retest
 
-All tests of the new video layer version passed (`K116S-STATUS.md`). The approved comment for omacom/omarchy-pkgs#6340 is not posted yet: the GitHub login was blocked by the locked keyring after the automatic login. Post it with `~/code/k116s-drafts/lock-and-color/post-retest.sh`. Then, from the normal kernel, `sudo -n /usr/local/sbin/hands-off-kernel remove` and one more restart.
+All tests of the new video layer version passed (`K116S-STATUS.md`). The approved comment for omacom/omarchy-pkgs#6340 is not posted yet: the GitHub login was blocked by the locked keyring after the automatic login. Post it with `~/code/k116s-drafts/lock-and-color/post-retest.sh`. The test kernel is removed. One more restart brings back the normal hardware description.
 
 ## Now: video on its own display layer, pull request open
 
