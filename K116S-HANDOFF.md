@@ -10,6 +10,10 @@ Updated 1 January 2027, after the sleep test, from the MacBook.
 
 Desktop: patched aquamarine and Hyprland (omacom/omarchy-pkgs#6339 and #6340) built into `~/code/video-underlay/prefix` by `build-desktop.sh`, nothing installed system-wide. `HYPRLAND_NO_UNDERLAY=1` switches the layer off for the comparison.
 
+Installed on 1 January at 14:25 and set to start once. The next login also starts the test desktop once (`~/code/video-underlay/once.sh`, cancel with `once.sh off`; with any other kernel it starts the normal desktop). `once.sh nolayer` does the same with the layer off.
+
+Before the restart, on the normal kernel and desktop, charging: mpv drawn by the graphics chip 433 and 422 wake-ups/s, 18.7 and 19.4 W against 14.3 W empty. mpv cannot hand hardware video to the normal desktop (NV12 refused); the patched one takes it. Test: `python3 ~/code/video-underlay/videotest.py`, on battery.
+
 **To do after the restart:** layers in `modetest -M apple -p`, video in a window with and without the layer (power), cursor on top, screen off and on, deep sleep, camera indicator. Also run `~/code/battery-test/find.py`: this kernel has everything but touch, so it shows whether touch caused the 1.1 W (linux#9492).
 
 ## Before that: nothing to run, waiting for reviews. The touchscreen description probably costs about 1.1 W, reported as linux#9492
