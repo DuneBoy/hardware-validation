@@ -4,7 +4,7 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Now: optional idle power check, then back to the normal kernel
+## Now: restart into the normal kernel, repeat the idle power check there, then clean up
 
 The test kernel is **running**. It started once: the next restart gives normal aurora29. No system updates while it is installed (the boot partition has 25 MB left) or while the speakers are unlocked. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`. What is in it: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
 
@@ -14,11 +14,13 @@ The test kernel is **running**. It started once: the next restart gives normal a
 | Touchscreen | first no touches: the 16-inch sensor fix `f137d3b35bc6` was missing. Fixed driver swapped in until the restart (`~/code/touch-test`). The person confirms taps work with it |
 | Volume pop on `8c47614e` | was still there. Cause found and fixed in [speakerguardd#535](https://github.com/aurora-silicon/speakerguardd/pull/535) (`857096c8`); the person heard it is gone |
 | Sleep with the speakers on | **passes**: two deep sleeps (862 s silent, 197 s started during sound), one dark wake each, sound clean after both, no faults. Script and results: `~/code/speaker-test/sleep-check` |
-| Idle power against aurora29 (5.6 W) | not measured |
+| Idle power against aurora29 | **not settled.** Empty desktop, on battery, brightness 386, three runs: 6.00 / 6.02 / 5.93 W in all, aurora29 had 5.59 W (one run, 3 minutes after its start, also on battery, speakers locked). The 3.8 V rail fell from 2.92 to 1.5 W, but everything outside it rose from 2.7 to 4.5 W. Cause unknown; the speakers were unlocked only in the second case |
 
 The speakers are unlocked with the fixed plugin from #535 mounted over the installed one. A restart removes both.
 
 If the Mac does not wake: hold the power button. It starts normal aurora29, and the log of the failed sleep is in the previous boot (`journalctl -k -b -1`).
+
+**After the restart, in this order:** stay on battery, brightness 386, no voice call. Run `python3 ~/code/battery-test/now.py` three times with the speakers still locked, then `sudo ~/code/aurora-jan3-build/remove.sh`, then unlock the speakers and run the same check again. That separates the kernel from the speakers.
 
 ## The speaker review
 
