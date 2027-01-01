@@ -4,7 +4,15 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Now: nothing to run, waiting for reviews. The touchscreen description probably costs about 1.1 W, reported as linux#9492
+## Now: testing video on its own display layer
+
+`linux-aurora-videotest` = this morning's test kernel + the driver part of #8863 + `<1 1 1 0>` for K116s, touchscreen left out on purpose. Source: branch `k116s-video-test` in `~/code/aurora-main0101`. Built and packaged, not started yet. Install: `sudo ~/code/video-underlay/kernel/install.sh`; undo: `remove.sh` next to it, then one more restart.
+
+Desktop: patched aquamarine and Hyprland (omacom/omarchy-pkgs#6339 and #6340) built into `~/code/video-underlay/prefix` by `build-desktop.sh`, nothing installed system-wide. `HYPRLAND_NO_UNDERLAY=1` switches the layer off for the comparison.
+
+**To do after the restart:** layers in `modetest -M apple -p`, video in a window with and without the layer (power), cursor on top, screen off and on, deep sleep, camera indicator. Also run `~/code/battery-test/find.py`: this kernel has everything but touch, so it shows whether touch caused the 1.1 W (linux#9492).
+
+## Before that: nothing to run, waiting for reviews. The touchscreen description probably costs about 1.1 W, reported as linux#9492
 
 The Mac is **back on normal aurora29** since 12:57. What was in the test kernel: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
 
