@@ -2,19 +2,29 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 31 December 2026, after the clean loud speaker run, from the MacBook.
+Updated 1 January 2027, right before the restart into 7.4.0-aurora29, from the MacBook.
 
-## Now: wait for the speaker review
+## Now: check 7.4.0-aurora29 after the restart
 
-[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50) to Aurora's approved speaker list. It is open at `ad8e4eeb`. The [first results](https://github.com/aurora-silicon/speakerguardd/issues/214#issuecomment-8262531628) are posted on speakerguardd#214.
+The update from aurora27 installed on 1 January (kernel, graphics, speakerguardd-v2 `-49`, FEX, Steam). It ran while the temporary speaker unlock was in place, so pacman could not replace `/usr/share/speakerguardd/gate.json` ("Device or resource busy"). Fix: `speakertest.py undo`, then reinstall `speakerguardd-v2`. Check with `pacman -Qkk speakerguardd-v2` (0 altered files).
 
-DjDeveloperr's review had no objection to the change, but wanted cleaner proof. The clean run passed on 31 December: 420 s with the microphone, 0 xruns, no faults. It is in the pull request, and the review is [answered](https://github.com/aurora-silicon/speakerguardd/pull/534#issuecomment-8268810365).
+There was no room on the EFI partition to keep aurora27 as a second boot entry.
 
-Questions open to Aurora: is a run on the packaged `2be6c183` enough, or do they want one built from the branch? Should K116c (M5 Max) be held back with `denied_boards`? Sleep with the speakers on is not tested (speakerguardd#533). The likely fix, linux#9176, is not in 7.4.0-aurora29.
+After the restart check: kernel version, Stage 2 trial committed, Wi-Fi, Bluetooth, keyboard, trackpad, sleep, no failed services, and that the speaker test script works with `-49`. **aurora29 does not have** the touchscreen (linux#9116), CPU counters (#9117), `TNSz` (#9118), the Wi-Fi link power saving (#8643) or the speaker sleep fix (#9176). All are merged into `main`.
 
-**The speakers are locked now, and a restart keeps them locked.** `sudo ~/code/speaker-test/speakertest.py unlock` turns them on with protection until the next restart, and `undo` locks them. Apps that are already open need a restart after either one. Run `undo` or restart before a system update.
+## Also now: the speaker review
+
+[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50) to Aurora's approved speaker list, at `ad8e4eeb`. The review bot approved it on 1 January. DjDeveloperr holds it for a maintainer's sign-off: raw logs, the packaged `2be6c183` against current `main`, sleep, and K116c.
+
+A reply is drafted but **not posted**, it needs the person's OK: `~/code/speaker-test/reply-534-2.md`, with cleaned logs in `logs-534`. Sleep with the speakers on was tested by chance: 5 h 41 min, then about 30 minutes of playback without a fault, on aurora27 with `-48`. No dark wake happened, so speakerguardd#533 stays open. A rerun on `main` would need a build: the sound code changed (#511), and package `-49` (`aada1a35`) does not have that change.
+
+**A restart locks the speakers.** `sudo ~/code/speaker-test/speakertest.py unlock` turns them on with protection until the next restart, and `undo` locks them. Apps that are already open need a restart after either one. Run `undo` or restart before a system update.
 
 The script, its results and the branch `gate/aid50-k116s` are in `~/code/speaker-test` on the MacBook. The branch is also on the speakerguardd fork.
+
+## Battery
+
+Measured on aurora27 at 80 %, not charging, screen dim: empty desktop 4.7 W, screen off 2.4 W, scrolling 10.0 W at 120 Hz and 7.4 W at 60 Hz. Scripts: `~/code/battery-test` on the MacBook. Most merged savings are only in `main`. A test kernel from `main` with them and the touchscreen is the next idea, if the person wants it.
 
 ## Before that: 16 open linux pull requests tested in one kernel, 12 results posted
 
