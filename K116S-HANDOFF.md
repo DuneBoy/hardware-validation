@@ -6,7 +6,7 @@ Updated 1 January 2027, before the restart into the January 3 preview test kerne
 
 ## Now: one start of `7.4.0-aurora29.jan3test`, then the speaker checks
 
-Everything is built. Nothing is installed until the person runs `sudo ~/code/aurora-jan3-build/install.sh`. It locks the speakers, installs the newest speakerguardd (`8c47614e`, as `-49.1`) and the test kernel next to the normal one, and sets that kernel to start **once**. The restart after that starts normal aurora29. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`.
+**Installed on 1 January at 11:08, all checks passed, next step is the restart.** No system updates until the test kernel is removed: the boot partition has 25 MB left. The installer, `~/code/aurora-jan3-build/install.sh`, locks the speakers, installs the newest speakerguardd (`8c47614e`, as `-49.1`) and the test kernel next to the normal one, and sets that kernel to start **once**. The restart after that starts normal aurora29. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`.
 
 The kernel is Aurora's next release branch (`release/7.4-jan3-20270103`, `578761bcedbb`) plus ten fixes from `main`: #9176 speaker sleep, #9116 touchscreen, #9117 CPU counters, #8643 PCIe link power saving, and for battery #7700, #9015, #7464, #7639, #7638, #7427. #9118 (`TNSz`) did not apply and is left out.
 
