@@ -14,6 +14,8 @@ Installed on 1 January at 14:25 and set to start once. The next login also start
 
 Before the restart, on the normal kernel and desktop, charging: mpv drawn by the graphics chip 433 and 422 wake-ups/s, 18.7 and 19.4 W against 14.3 W empty. mpv cannot hand hardware video to the normal desktop (NV12 refused); the patched one takes it. Test: `python3 ~/code/video-underlay/videotest.py`, on battery.
 
+**Result, 1 January, on battery:** video in a window 9.3 to 9.7 W drawn by the graphics chip, 6.5 to 6.7 W on its own layer, empty 4.6 to 4.7 W. Pointer, three layers, screen off/on and resizing pass. Without touch the idle drain is gone (linux#9492). Pull request commit: branch `dts/k116s-overlay` in `~/code/aurora-k116s-overlay`, drafts in `~/code/k116s-drafts/video-layer/`. Nothing posted. Open: sleep, and a look at the picture.
+
 **To do after the restart:** layers in `modetest -M apple -p`, video in a window with and without the layer (power), cursor on top, screen off and on, deep sleep, camera indicator. Also run `~/code/battery-test/find.py`: this kernel has everything but touch, so it shows whether touch caused the 1.1 W (linux#9492).
 
 ## Before that: nothing to run, waiting for reviews. The touchscreen description probably costs about 1.1 W, reported as linux#9492
