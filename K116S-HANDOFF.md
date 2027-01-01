@@ -24,6 +24,8 @@ Before the restart, on the normal kernel and desktop, charging: mpv drawn by the
 - Lock bug: cause found. hyprlock takes one wlr-screencopy frame, Hyprland keeps that session forever, and the overlay check counts it. Fix in `~/code/video-underlay/lockbug/fix.patch`, built into the test desktop. `lockbug/prove.py` shows the bug without locking.
 - Color change: aurora-silicon/linux#7955 picked onto the posted commit (branch `k116s-color-test` in `~/code/aurora-main0101`, `eb0e7c07b4ae`), kernel `linux-aurora-colortest`. Install from the running test kernel: `sudo ~/code/video-underlay/color/install.sh`, restart, log in (test desktop armed once).
 - Then: `lockbug/prove.py`, one real lock and unlock plus `aftersleep.py`, `bars.py` (watch the color bars about 1 s after each start), `flash.py`.
+- **Result, 16:03:** both work. The overlay stays in use after a real hyprlock lock. The brightness jump came from Hyprland's color conversion (`render:cm_enabled`), not from the kernel; second fix in `~/code/video-underlay/colorbug/fix.patch`, drawn values now equal the video. #7955 alone did not remove the jump.
+- Once per boot so far: `tas2764 3-003c` logged `bad TDM clock` 10 times at login on the color test kernel, 15:52. Check on the next start.
 - Drafts in `~/code/k116s-drafts/lock-and-color/`, nothing posted: the lock fix for omacom/omarchy-pkgs#6340, the color result for aurora-silicon/linux#7955. Both need Sammy's OK.
 - Clean-up afterwards: normal kernel, `sudo ~/code/video-underlay/color/remove.sh`, restart once more. Then clean up with `exact/remove.sh`.
 
