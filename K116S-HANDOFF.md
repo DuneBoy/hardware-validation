@@ -4,9 +4,9 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Next (1 January, 18:25): one restart, then test the new video layer version
+## Next (1 January, 18:45): post the retest, then remove the test kernel
 
-Test kernel `linux-aurora-colortest` is installed and starts once at the next restart; the one after that is normal. The new desktop build is in `~/code/video-underlay/v37/prefix`. Steps after the restart: `~/code/video-underlay/v37/next-step.txt` on the MacBook. Logout crash: old build 6 of 6, new build 0 of 6. Progress by goal: `K116S-STATUS.md`.
+All tests of the new video layer version passed (`K116S-STATUS.md`). The approved comment for omacom/omarchy-pkgs#6340 is not posted yet: the GitHub login was blocked by the locked keyring after the automatic login. Post it with `~/code/k116s-drafts/lock-and-color/post-retest.sh`. Then, from the normal kernel, `sudo -n /usr/local/sbin/hands-off-kernel remove` and one more restart.
 
 ## Now: video on its own display layer, pull request open
 

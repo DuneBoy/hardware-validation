@@ -1,10 +1,10 @@
 # K116s status
 
-Updated: 2027-01-01 23:25 UTC
+Updated: 2027-01-01 23:45 UTC
 
 ## Now
-- Testing Axxzy's new version of the video layer (omacom/omarchy-pkgs#6339 and #6340). Built, test kernel installed, waiting for one restart.
-- Homebase: pull request panel, progress view, agents from the MacBook and goals are being built.
+- Axxzy's new version of the video layer passes: lock screen, brightness and logout crash are fixed. One leftover: colors outside the normal range get brighter on the layer.
+- Next: report it on omacom/omarchy-pkgs#6340, then back to the normal kernel.
 
 ## Goal: longer battery life
 Whole Mac, on battery, measured on a K116s.
@@ -20,7 +20,7 @@ Whole Mac, on battery, measured on a K116s.
 - [x] Video layer in the kernel, aurora-silicon/linux#9494 opened
 - [x] Fixes for the lock screen and the darker video, sent to Axxzy
 - [ ] aurora-silicon/linux#9494 merged
-- [ ] Axxzy's new version tested
+- [x] Axxzy's new version tested, 9.7 W against 6.7 W
 - [ ] Touchscreen power, aurora-silicon/linux#9492
 - [ ] Full screen video on the layer
 
@@ -37,7 +37,8 @@ Whole Mac, on battery, measured on a K116s.
 
 ## Goal: tests without much help
 - [x] Hands-off setup installed, test kernel installed through it
-- [ ] First automatic restart
+- [x] First automatic restart, about 25 seconds
+- [ ] Saved logins stay locked after an automatic login
 
 ## Other
 - aurora-silicon/linux#9157, small charger: waiting for aurora-silicon/linux#8131
