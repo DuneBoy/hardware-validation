@@ -4,9 +4,9 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Now: clean up on the normal kernel
+## Now: nothing to run, waiting for reviews
 
-The Mac is **back on normal aurora29** since 12:57. No system updates while it is installed (the boot partition has 25 MB left) or while the speakers are unlocked. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`. What is in it: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
+The Mac is **back on normal aurora29** since 12:57. What was in the test kernel: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
 
 | Check | Result |
 |---|---|
@@ -20,7 +20,7 @@ The speakers are unlocked with the fixed plugin from #535 mounted over the insta
 
 If the Mac does not wake: hold the power button. It starts normal aurora29, and the log of the failed sleep is in the previous boot (`journalctl -k -b -1`).
 
-**Left to do:** `sudo ~/code/aurora-jan3-build/remove.sh`, then system updates are fine again. The person wants to stop testing after this and only look at real problems.
+**Cleaned up on 1 January at 13:03:** the test kernel is removed, the speakers are locked, and Aurora's own packages are back (`speakerguardd-v2 -49`, `aurora-speaker-upgrade 0.64`). System updates are fine again. A Stage 2 trial is armed for aurora29: the next start tries it once and commits it when the disk is unlocked. The touchscreen needs #9116 and `f137d3b35bc6` in a released kernel. The person wants to stop testing and only look at real problems.
 
 ## The speaker review
 
