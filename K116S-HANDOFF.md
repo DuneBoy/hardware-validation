@@ -4,7 +4,7 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Now: find about 1.8 W of extra idle power
+## Now: the touchscreen description probably costs about 1.1 W, not reported yet
 
 The Mac is **back on normal aurora29** since 12:57. What was in the test kernel: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
 
@@ -26,9 +26,9 @@ Everything outside the 3.8 V rail used 2.7 W at 10:40 (aurora29, its own hardwar
 
 So the extra is only there while the screen is on. Suspect, not proven: the touch sensor. Disabling touch in Hyprland closes the device, but it keeps sending (360 interrupts a second) and the power stays the same.
 
-**Next:** restart, which loads aurora29's own description, then `python3 ~/code/battery-test/find.py` on battery with no voice call. If the rest falls to about 2.7 W, one of the three additions is the cause.
+**Result after the 13:19 restart, aurora29 with its own description (Stage 2 committed), same test:** 4.90 / 4.76 / 4.77 W at brightness 386 and 4.23 W at 30, so about 1.1 W less. The rest fell from about 4.5 to 3.0 W, the 3.8 V rail rose from about 1.4 to 1.85 W. Interrupts at idle fell from 2,700 to 1,200 a second. The screen-off value of that run is not valid (the pointer moved and woke the screen). One of the three additions costs the power; touch fits best because the extra is only there with the screen on, but they were not tested one by one.
 
-**Cleaned up on 1 January at 13:03:** the test kernel is removed, the speakers are locked, and Aurora's own packages are back (`speakerguardd-v2 -49`, `aurora-speaker-upgrade 0.64`). System updates are fine again. A Stage 2 trial is armed for aurora29: the next start tries it once and commits it when the disk is unlocked. The touchscreen needs #9116 and `f137d3b35bc6` in a released kernel. The person wants to stop testing and only look at real problems.
+**Cleaned up on 1 January at 13:03:** the test kernel is removed, the speakers are locked, and Aurora's own packages are back (`speakerguardd-v2 -49`, `aurora-speaker-upgrade 0.64`). System updates are fine again. The touchscreen needs #9116 and `f137d3b35bc6` in a released kernel. The person wants to stop testing and only look at real problems.
 
 ## The speaker review
 
