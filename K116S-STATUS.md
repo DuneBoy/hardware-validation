@@ -1,11 +1,11 @@
 # K116s status
 
-Updated: 2027-01-02 00:00 UTC
+Updated: 2027-01-01 23:47 UTC
 
 ## Now
 - Axxzy's new version of the video layer passes: lock screen, brightness and logout crash are fixed. One leftover: colors outside the normal range get brighter on the layer.
 - Back on the normal kernel, test kernel removed.
-- Next: report the result on omacom/omarchy-pkgs#6340.
+- Result reported on omacom/omarchy-pkgs#6340.
 
 ## Goal: longer battery life
 Whole Mac, on battery, measured on a K116s.
