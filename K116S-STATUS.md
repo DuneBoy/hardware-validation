@@ -1,28 +1,45 @@
 # K116s status
 
-Updated: 2027-01-01 23:10 UTC
+Updated: 2027-01-01 23:25 UTC
 
 ## Now
-- Homebase: recent agent replies, pull request panel and this progress view are being built.
+- Testing Axxzy's new version of the video layer (omacom/omarchy-pkgs#6339 and #6340). Built, test kernel installed, waiting for one restart.
+- Homebase: pull request panel, progress view, agents from the MacBook and goals are being built.
 
-## Next
-1. Work through the hardware-validation page in Homebase.
-2. Install the hands-off restart setup and test it with one restart on the normal kernel.
-3. Test Axxzy's new version of the video layer (omacom/omarchy-pkgs#6339 and #6340).
+## Goal: longer battery life
+Whole Mac, on battery, measured on a K116s.
 
-## Needs a decision
-- Install the hands-off setup.
-- OK to post: reply on aurora-silicon/linux#9223, hardware result lines on aurora-silicon/speakerguardd#534 and #535.
+| What | Before | After | In normal use yet? |
+|---|---|---|---|
+| Video in a window | 9.3 to 9.7 W | 6.5 to 6.7 W | No, needs aurora-silicon/linux#9494 and omacom/omarchy-pkgs#6339, #6340 |
+| Same, newer kernel with the touchscreen on | 10.3 to 11.1 W | 8.1 to 8.3 W | No, same |
+| Empty desktop | 4.7 W (aurora27) | 4.8 to 4.9 W (aurora29) | No gain so far |
+| Empty desktop on Aurora's newest code | 4.8 to 4.9 W | 5.8 to 6.1 W | Worse: touchscreen, reported as aurora-silicon/linux#9492 |
 
-## Waiting for others
-- aurora-silicon/linux#9494: code owner review.
-- aurora-silicon/speakerguardd#534: an owner's approval.
-- aurora-silicon/speakerguardd#535: a maintainer has to renew parity.json.
-- aurora-silicon/linux#9157: needs aurora-silicon/linux#8131.
-- librepods-org/librepods#922 and ValveSoftware/steam-runtime#884: no answer yet.
+- [x] Measure where the power goes
+- [x] Video layer in the kernel, aurora-silicon/linux#9494 opened
+- [x] Fixes for the lock screen and the darker video, sent to Axxzy
+- [ ] aurora-silicon/linux#9494 merged
+- [ ] Axxzy's new version tested
+- [ ] Touchscreen power, aurora-silicon/linux#9492
+- [ ] Full screen video on the layer
 
-## Recent
-- 2027-01-01: Axxzy took over our fixes for the lock screen and darker video problems and fixed the crash at logout.
-- 2027-01-01: aurora-silicon/linux#9494 opened and tested, test kernels removed from the Mac.
-- 2027-01-01: fix for the volume pop opened as aurora-silicon/speakerguardd#535.
-- 2026-12-30: aurora-silicon/hardware-validation#379 and aurora-silicon/aurora-steam-native#112 merged.
+## Goal: speakers work without unlocking
+- [x] Sound tests passed, aurora-silicon/speakerguardd#534 opened
+- [x] Volume pop fixed, aurora-silicon/speakerguardd#535 opened
+- [ ] Hardware result lines for the newest versions
+- [ ] An owner approves #534, a maintainer renews parity.json for #535
+
+## Goal: Steam works
+- [x] Tray icon, aurora-silicon/aurora-steam-native#112 merged
+- [ ] Package dependencies, aurora-silicon/alarm-aurora#1156: approved, merge conflict to push
+- [ ] Valve's own ARM runtime, ValveSoftware/steam-runtime#884
+
+## Goal: tests without much help
+- [x] Hands-off setup installed, test kernel installed through it
+- [ ] First automatic restart
+
+## Other
+- aurora-silicon/linux#9157, small charger: waiting for aurora-silicon/linux#8131
+- aurora-silicon/linux#9223, amplifier message: a reply is due
+- librepods-org/librepods#922, AirPods sound: no answer yet

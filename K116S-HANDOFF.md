@@ -4,6 +4,10 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
+## Next (1 January, 18:25): one restart, then test the new video layer version
+
+Test kernel `linux-aurora-colortest` is installed and starts once at the next restart; the one after that is normal. The new desktop build is in `~/code/video-underlay/v37/prefix`. Steps after the restart: `~/code/video-underlay/v37/next-step.txt` on the MacBook. Logout crash: old build 6 of 6, new build 0 of 6. Progress by goal: `K116S-STATUS.md`.
+
 ## Now: video on its own display layer, pull request open
 
 `linux-aurora-videotest` = this morning's test kernel + the driver part of #8863 + `<1 1 1 0>` for K116s, touchscreen left out on purpose. Source: branch `k116s-video-test` in `~/code/aurora-main0101`. Built and packaged, not started yet. Install: `sudo ~/code/video-underlay/kernel/install.sh`; undo: `remove.sh` next to it, then one more restart.
