@@ -2,30 +2,29 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 1 January 2027, before the restart into the January 3 preview test kernel, from the MacBook.
+Updated 1 January 2027, 12:15, before the sleep test, from the MacBook.
 
-## Now: one start of `7.4.0-aurora29.jan3test`, then the speaker checks
+## Now: the sleep test on `7.4.0-aurora29.jan3test`
 
-**Installed on 1 January at 11:08, all checks passed, next step is the restart.** No system updates until the test kernel is removed: the boot partition has 25 MB left. The installer, `~/code/aurora-jan3-build/install.sh`, locks the speakers, installs the newest speakerguardd (`8c47614e`, as `-49.1`) and the test kernel next to the normal one, and sets that kernel to start **once**. The restart after that starts normal aurora29. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`.
+The test kernel is **running**. It started once: the next restart gives normal aurora29, so the sleep test comes first. No system updates while it is installed (the boot partition has 25 MB left) or while the speakers are unlocked. Undo, from the normal kernel: `sudo ~/code/aurora-jan3-build/remove.sh`. What is in it: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
 
-The kernel is Aurora's next release branch (`release/7.4-jan3-20270103`, `578761bcedbb`) plus ten fixes from `main`: #9176 speaker sleep, #9116 touchscreen, #9117 CPU counters, #8643 PCIe link power saving, and for battery #7700, #9015, #7464, #7639, #7638, #7427. #9118 (`TNSz`) did not apply and is left out.
+| Check | Result |
+|---|---|
+| Keyboard, trackpad, Wi-Fi | works |
+| Touchscreen | first no touches: the 16-inch sensor fix `f137d3b35bc6` was missing. Fixed driver swapped in until the restart (`~/code/touch-test`). Taps not confirmed yet |
+| Volume pop on `8c47614e` | was still there. Cause found and fixed in [speakerguardd#535](https://github.com/aurora-silicon/speakerguardd/pull/535) (`857096c8`); the person heard it is gone |
+| Sleep with the speakers on | **next**: `~/code/speaker-test/sleep-check/sleep-check.py`, no sudo. Results in its `runs` folder |
+| Idle power against aurora29 (5.6 W) | not measured |
 
-If it does not start: hold the power button, start again, and the normal kernel comes up.
+The speakers are unlocked with the fixed plugin from #535 mounted over the installed one. A restart removes both.
 
-After the restart, in this order:
-
-1. Keyboard, trackpad, Wi-Fi, touchscreen, no failed services.
-2. `sudo ~/code/speaker-test/speakertest.py unlock`, then music at a low level, and change the volume: is the crackle gone?
-3. Lid closed for a few minutes with the speakers unlocked, then music again. No amplifier faults and no `bad TDM clock` in the kernel log.
-4. Idle power against aurora29: 5.6 W on an empty desktop at the same brightness.
-
-Known: one speaker package test, `test_login_race_between_provision_and_marker_reconciles_and_switches`, fails on `main` and also on the source of the already installed `-49`. The package was built without its tests for that reason. The other 202 pass.
+If the Mac does not wake: hold the power button. It starts normal aurora29, and the log of the failed sleep is in the previous boot (`journalctl -k -b -1`).
 
 ## The speaker review
 
-[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50), at `ad8e4eeb`. On 1 January RyanTheTide called the loud run solid and asked for two things before merging: a sleep and wake with the speakers on, on a kernel with linux#9176, and a short check on current speakerguardd. `k116c` in `denied_boards` until an M5 Max owner tests is fine with them. The steps above are those two checks.
+[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50), at `ad8e4eeb`. On 1 January RyanTheTide called the loud run solid and asked for two things before merging: a sleep and wake with the speakers on, on a kernel with linux#9176, and a short check on current speakerguardd. `k116c` in `denied_boards` until an M5 Max owner tests is fine with them. The table above has both checks.
 
-**The reply is on hold: the person said not to post yet.** `~/code/speaker-test/reply-534-2.md` is an old draft and has to be rewritten after the checks.
+**No reply posted yet.** After the sleep test: add `k116c` to `denied_boards`, put the new results in the description, and write the reply (`~/code/speaker-test/reply-534-2.md` is an old draft).
 
 A restart locks the speakers. `unlock` turns them on with protection until the next restart, `undo` locks them. Apps that are already open need a restart after either one. Run `undo` or restart before a system update.
 
