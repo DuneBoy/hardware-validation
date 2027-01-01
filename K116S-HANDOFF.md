@@ -16,10 +16,6 @@ The Mac is **back on normal aurora29** since 12:57. What was in the test kernel:
 | Sleep with the speakers on | **passes**: two deep sleeps (862 s silent, 197 s started during sound), one dark wake each, sound clean after both, no faults. Script and results: `~/code/speaker-test/sleep-check` |
 | Idle power against aurora29 | **no difference.** Empty desktop, on battery, brightness 386, three runs each: test kernel 6.00 / 6.02 / 5.93 W with the speakers unlocked, aurora29 after a restart 5.85 / 5.81 / 5.95 W with them locked. The first aurora29 run (5.59 W) was a single one with a different split between the rails |
 
-The speakers are unlocked with the fixed plugin from #535 mounted over the installed one. A restart removes both.
-
-If the Mac does not wake: hold the power button. It starts normal aurora29, and the log of the failed sleep is in the previous boot (`journalctl -k -b -1`).
-
 **Cleaned up on 1 January at 13:03:** the test kernel is removed, the speakers are locked, and Aurora's own packages are back (`speakerguardd-v2 -49`, `aurora-speaker-upgrade 0.64`). System updates are fine again. A Stage 2 trial is armed for aurora29: the next start tries it once and commits it when the disk is unlocked. The touchscreen needs #9116 and `f137d3b35bc6` in a released kernel. The person wants to stop testing and only look at real problems.
 
 ## The speaker review
