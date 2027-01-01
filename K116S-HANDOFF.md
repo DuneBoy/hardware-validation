@@ -2,9 +2,29 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 30 December 2026, after posting the results of the 16-fix kernel, from the MacBook.
+Updated 31 December 2026, before a restart, from the MacBook.
 
-## Now: 16 open linux pull requests tested in one kernel, 12 results posted
+## Now: one clean loud speaker run, then answer the review
+
+[speakerguardd#534](https://github.com/aurora-silicon/speakerguardd/pull/534) adds this model (AID50) to Aurora's approved speaker list. It is open at `b84caff3`, with all checks green. The [first results](https://github.com/aurora-silicon/speakerguardd/issues/214#issuecomment-8262531628) are posted on speakerguardd#214.
+
+DjDeveloperr's review has no objection to the change. It wants cleaner proof:
+
+| Point | Plan |
+|---|---|
+| The microphone levels came from a separate run, and the Mac was moved | One full 7 minute run with the microphone, Mac left still on a desk |
+| The run ended at 419 of 420 s. Dropouts per speaker path and the idle release are missing | The script now finishes the run and records both |
+| Tested on `2be6c183`, before #507 | speakerguardd#518 was merged on a run with the same package |
+| Sleep, speakerguardd#533 | Probably a kernel bug, linux#8908. Its fix, linux#9176, is on `main` but not in 7.4.0-aurora29 |
+| M5 Max model (K116c) | Can't be tested here. Aurora has to decide |
+
+**Next step, on the MacBook only:** charger in, no call, nothing playing, then `sudo ~/code/speaker-test/speakertest.py loud`. An attempt on 31 December at 19:02 was stopped by hand after 16 seconds, with no fault. Then update the row in `gate.json` and the pull request text, and draft the answer to the review. Show both to the person before posting.
+
+**The speakers are locked now, and a restart keeps them locked.** `sudo ~/code/speaker-test/speakertest.py unlock` turns them on with protection until the next restart, and `undo` locks them. Apps that are already open need a restart after either one. Run `undo` or restart before a system update.
+
+The script, its results and the branch `gate/aid50-k116s` are in `~/code/speaker-test` on the MacBook. The branch is also on the speakerguardd fork.
+
+## Before that: 16 open linux pull requests tested in one kernel, 12 results posted
 
 `7.4.0-aurora27.batch16`: linux `main` `cbc63452c8` with 16 heads merged unchanged. No fix failed a test. The 11 results that work here, and #9090, are posted as comments on the pull requests, with the person's OK. Texts and links: `~/code/k116s-drafts/batch16` on the MacBook. If a head changes, its result counts for the old one only.
 
@@ -28,7 +48,7 @@ Back in Aurora. The startup disk test is finished: both restarts worked by thems
 - [hardware-validation#379](https://github.com/aurora-silicon/hardware-validation/pull/379): all results so far. **Merged on 30 December.** New results need a new pull request.
 - [linux#9157](https://github.com/aurora-silicon/linux/issues/9157): the small charger's loop
 - [linux#9158](https://github.com/aurora-silicon/linux/issues/9158): H.264 keyframes without SPS and PPS. Its fix, linux#9168, is merged into `main`.
-- [Question on speakerguardd#214](https://github.com/aurora-silicon/speakerguardd/issues/214#issuecomment-8208413768): is a K116s cleared for the loud speaker test, how to get past the mute for it, and when to stop. **Leave the mute alone until Aurora answers and the person agrees to the risk to their speakers.** Then silent checks first, a quiet left/right test, and the loud run in the daytime.
+- Speakers: Aurora answered on speakerguardd#214 and the loud test was run on 31 December. See the top of this file.
 - linux#9116, #9117 and #9118 are merged into `main`, but no packaged kernel has them yet. The newest is still 7.4.0-aurora27. The person is in no rush to update.
 - When a newer kernel is installed: check touch, `perf stat`, `TNSz` and the built-in display's HDR on it.
 
