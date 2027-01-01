@@ -4,7 +4,7 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
-## Now: the touchscreen description probably costs about 1.1 W, not reported yet
+## Now: nothing to run, waiting for reviews. The touchscreen description probably costs about 1.1 W, reported as linux#9492
 
 The Mac is **back on normal aurora29** since 12:57. What was in the test kernel: Aurora's `release/7.4-jan3-20270103` (`578761bcedbb`) plus #9176, #9116, #9117, #8643, #7700, #9015, #7464, #7639, #7638, #7427.
 
