@@ -31,12 +31,12 @@ Whole Mac, on battery, measured on a K116s.
 ## Goal: speakers work without unlocking
 - [x] Sound tests passed, aurora-silicon/speakerguardd#534 opened
 - [x] Volume pop fixed, aurora-silicon/speakerguardd#535 opened
-- [ ] Hardware result lines for the newest versions
-- [ ] An owner approves #534, a maintainer renews parity.json for #535
+- [x] Hardware result lines for the newest versions
+- [ ] A code owner approves #534 and #535
 
 ## Goal: Steam works
 - [x] Tray icon, aurora-silicon/aurora-steam-native#112 merged
-- [ ] Package dependencies, aurora-silicon/alarm-aurora#1156: approved, merge conflict to push
+- [ ] Package dependencies, aurora-silicon/alarm-aurora#1156: conflict solved and retested, waiting for CI approval and review
 - [ ] Valve's own ARM runtime, ValveSoftware/steam-runtime#884
 
 ## Goal: tests without much help

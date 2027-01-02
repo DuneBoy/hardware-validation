@@ -10,8 +10,8 @@ Back on the release kernel since 20:49, test kernel removed, hardware descriptio
 
 - aurora-silicon/kbd-light#29: hardware line posted, waiting for a Core review.
 - aurora-silicon/linux#9223: sithglan asks for a start without `b4817ea663a3`. The burst is not at every start (2 of 5 on kernels that all contain it). Answer posted, waiting for sithglan.
-- aurora-silicon/alarm-aurora#1156: only the merge conflict is left. Main is merged in locally, branch `steam-1156-merged` (`18583cd`) in `~/code/alarm-aurora-steam-depends`, 13 tests pass, pushed. Needs a new hardware line at `18583cdb0336`.
-- aurora-silicon/speakerguardd#534 and #535: need one sound run on a package built from both heads, `696123a31e09` and `d99725df74ff`. Package is built, not installed: `~/code/speaker-test/heads-build/v2`. Needs the person.
+- aurora-silicon/alarm-aurora#1156: conflict solved, pkgrel 5 tested, hardware line at `18583cdb0336` posted and accepted. Waiting for a maintainer to start CI and for a code owner review.
+- aurora-silicon/speakerguardd#534 and #535: sound run done, hardware lines posted and accepted, CI ok. Waiting for a code owner. Installed here: `speakerguardd-v2 1.0.0alpha.2-49.2` with both heads, speakers on. Not tested: speakers after a restart. Back to the Aurora packages: `sudo ~/code/k116s-drafts/followups/undo.sh`.
 - aurora-silicon/linux#9494: everything there, waiting for Core or a maintainer.
 
 Texts are in `~/code/k116s-drafts/followups`.
