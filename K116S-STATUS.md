@@ -3,7 +3,8 @@
 Updated: 2027-01-02 00:10 UTC
 
 ## Now
-- Touchscreen power: works with two fixes, the kernel patch and a small change to Aurora's keyboard light service. Empty desktop 5.7 W with touch on, 4.2 W with touch off (1 January). Touch is back 0.7 s after turning it on. Deep sleep passes with touch on and with touch off. Next: two pull requests.
+- Touchscreen power: works with two fixes, the kernel patch and a small change to Aurora's keyboard light service. Empty desktop 5.7 W with touch on, 4.2 W with touch off (1 January). Touch is back 0.7 s after turning it on. Deep sleep passes with touch on and with touch off. sithglan has an own draft for the kernel part, aurora-silicon/linux#9513, and asked for a test on this Mac: that is running now. Ours stays unposted; the keyboard light fix is still needed.
+- Small 45 W charger, aurora-silicon/linux#9157: 7 of 7 plug-ins held within 5 s with #8870 and #8131 (before: 3 of 8). Reply drafted.
 - GitHub works after an automatic restart and login: checked in a real restart.
 - The same test kernel has the charger fixes aurora-silicon/linux#8870 and #8131, for #9157.
 - aurora-silicon/linux#9494: result for the exact commit posted. aurora-silicon/linux#9223: answered, the message is still there with #7812.
