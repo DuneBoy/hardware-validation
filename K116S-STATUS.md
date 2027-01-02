@@ -6,7 +6,7 @@ Updated: 2027-01-02 01:42 UTC
 - Touchscreen power: aurora-silicon/linux#9513 by sithglan passes on this Mac at `fffb6b37a42e`, together with a small change to Aurora's keyboard light service. Empty desktop 6.0 W with touch on, 3.8 W with touch off (1 January). Touch is back after 0.7 s. Deep sleep passes with touch on and with touch off, finger touch works afterwards. Result posted; keyboard light pull request: aurora-silicon/kbd-light#29. Our own kernel patch stays unposted.
 - Small 45 W charger, aurora-silicon/linux#9157: 7 of 7 plug-ins held within 5 s with #8870 and #8131 (before: 3 of 8). Result posted.
 - GitHub works after an automatic restart and login: checked in a real restart.
-- Still running the test kernel. Two restarts bring the normal one back.
+- Back on the release kernel 7.4.0-aurora29 since 20:49. Touch is off there, as expected.
 - aurora-silicon/linux#9494: result for the exact commit posted. aurora-silicon/linux#9223: answered, the message is still there with #7812.
 
 ## Goal: longer battery life

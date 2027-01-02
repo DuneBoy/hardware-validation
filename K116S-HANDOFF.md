@@ -6,21 +6,15 @@ Updated 1 January 2027, 20:45, from the MacBook.
 
 ## Next (1 January, 20:50): follow-ups on our open pull requests
 
-Going back to the release kernel now, the person said yes to both restarts. Checked what blocks each item:
+Back on the release kernel since 20:49, test kernel removed, hardware description normal again. Checked what blocks each item:
 
 - aurora-silicon/kbd-light#29: hardware line missing. Draft `row-kbd-light-29.md`.
 - aurora-silicon/linux#9223: sithglan asks for a start without `b4817ea663a3`. The burst is not at every start (2 of 5 on kernels that all contain it). Draft `reply-9223.md`.
-- aurora-silicon/alarm-aurora#1156: only the merge conflict is left, fix `0609e58` ready in `~/code/alarm-aurora-steam-depends`.
-- aurora-silicon/speakerguardd#534 and #535: need one sound run on a package built from both heads, `696123a31e09` and `d99725df74ff`. Needs the person.
+- aurora-silicon/alarm-aurora#1156: only the merge conflict is left. Main is merged in locally, branch `steam-1156-merged` (`18583cd`) in `~/code/alarm-aurora-steam-depends`, 13 tests pass, not pushed.
+- aurora-silicon/speakerguardd#534 and #535: need one sound run on a package built from both heads, `696123a31e09` and `d99725df74ff`. Package is built, not installed: `~/code/speaker-test/heads-build/v2`. Needs the person.
 - aurora-silicon/linux#9494: everything there, waiting for Core or a maintainer.
 
 Drafts are in `~/code/k116s-drafts/followups`. Nothing of this is posted.
-
-## Going back to the normal kernel
-
-aurora-silicon/linux#9513 passed everything (`~/code/touch-power/run-9513.log`): 6.0 W to 3.8 W with touch off, sleep with touch on and off, finger touch. Posted: results on aurora-silicon/linux#9513 and #9157, and the pull request aurora-silicon/kbd-light#29 (no right to turn on auto-merge there). Do not open our own kernel patch, it would be a duplicate.
-
-Back to normal, each restart needs the person's yes: restart, `sudo -n /usr/local/sbin/hands-off-kernel remove`, restart.
 
 ## Done (1 January, 19:15): touchscreen test kernel
 
