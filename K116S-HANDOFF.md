@@ -2,9 +2,15 @@
 
 Working notes passed between the MacBook and the desktop. **Not for Aurora: leave this file and `K116S-GUIDE.md` out of every pull request.**
 
-Updated 1 January 2027, after the sleep test, from the MacBook.
+Updated 1 January 2027, 20:45, from the MacBook.
 
-## Next (1 January, 19:15): start the touchscreen test kernel
+## Next (1 January, 20:45): post the results, then go back to the normal kernel
+
+aurora-silicon/linux#9513 passed everything (`~/code/touch-power/run-9513.log`): 6.0 W to 3.8 W with touch off, sleep with touch on and off, finger touch. Three drafts wait for the person's OK in `~/code/k116s-drafts/touch-power`: `reply-9513.md`, `reply-9157.md`, `pr-kbd-light.md` (branch `fix/leave-touch-screens-closed` in `~/code/kbd-light`, not pushed, needs a fork). Do not open our own kernel patch, it would be a duplicate.
+
+Back to normal, each restart needs the person's yes: restart, `sudo -n /usr/local/sbin/hands-off-kernel remove`, restart.
+
+## Done (1 January, 19:15): touchscreen test kernel
 
 Built on the Mac in `~/code/touch-power`: Aurora main `44b7f40faf5a` plus #8131, #9494 and our patch that powers the touch sensor off while nothing uses it (branch `hid/kiwi-idle-off`, only on the Mac). Running since 19:34. First result: sensor stays on, because `aurora-kbd-light` holds the touchscreen open; fix in `~/code/kbd-light`, try it with `sudo ~/code/touch-power/kbd.sh`. With both, test.py passes: 5.7 W to 4.2 W with touch off. Both lid tests pass (`hands.py`). The charger test was with a 140 W charger by mistake, then with the 45 W one 7 of 7 held. Now testing aurora-silicon/linux#9513 instead of our patch, steps in `next-step-9513.txt`. Before: `test.py` there, then lid closed with touch on and off, then the 45 W charger. `next-step.txt` has all steps.
 
