@@ -4,7 +4,19 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, 20:45, from the MacBook.
 
-## Next (1 January): go back to the normal kernel
+## Next (1 January, 20:50): follow-ups on our open pull requests
+
+Going back to the release kernel now, the person said yes to both restarts. Checked what blocks each item:
+
+- aurora-silicon/kbd-light#29: hardware line missing. Draft `row-kbd-light-29.md`.
+- aurora-silicon/linux#9223: sithglan asks for a start without `b4817ea663a3`. The burst is not at every start (2 of 5 on kernels that all contain it). Draft `reply-9223.md`.
+- aurora-silicon/alarm-aurora#1156: only the merge conflict is left, fix `0609e58` ready in `~/code/alarm-aurora-steam-depends`.
+- aurora-silicon/speakerguardd#534 and #535: need one sound run on a package built from both heads, `696123a31e09` and `d99725df74ff`. Needs the person.
+- aurora-silicon/linux#9494: everything there, waiting for Core or a maintainer.
+
+Drafts are in `~/code/k116s-drafts/followups`. Nothing of this is posted.
+
+## Going back to the normal kernel
 
 aurora-silicon/linux#9513 passed everything (`~/code/touch-power/run-9513.log`): 6.0 W to 3.8 W with touch off, sleep with touch on and off, finger touch. Posted: results on aurora-silicon/linux#9513 and #9157, and the pull request aurora-silicon/kbd-light#29 (no right to turn on auto-merge there). Do not open our own kernel patch, it would be a duplicate.
 
