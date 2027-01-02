@@ -8,13 +8,13 @@ Updated 1 January 2027, 20:45, from the MacBook.
 
 Back on the release kernel since 20:49, test kernel removed, hardware description normal again. Checked what blocks each item:
 
-- aurora-silicon/kbd-light#29: hardware line missing. Draft `row-kbd-light-29.md`.
-- aurora-silicon/linux#9223: sithglan asks for a start without `b4817ea663a3`. The burst is not at every start (2 of 5 on kernels that all contain it). Draft `reply-9223.md`.
-- aurora-silicon/alarm-aurora#1156: only the merge conflict is left. Main is merged in locally, branch `steam-1156-merged` (`18583cd`) in `~/code/alarm-aurora-steam-depends`, 13 tests pass, not pushed.
+- aurora-silicon/kbd-light#29: hardware line posted, waiting for a Core review.
+- aurora-silicon/linux#9223: sithglan asks for a start without `b4817ea663a3`. The burst is not at every start (2 of 5 on kernels that all contain it). Answer posted, waiting for sithglan.
+- aurora-silicon/alarm-aurora#1156: only the merge conflict is left. Main is merged in locally, branch `steam-1156-merged` (`18583cd`) in `~/code/alarm-aurora-steam-depends`, 13 tests pass, pushed. Needs a new hardware line at `18583cdb0336`.
 - aurora-silicon/speakerguardd#534 and #535: need one sound run on a package built from both heads, `696123a31e09` and `d99725df74ff`. Package is built, not installed: `~/code/speaker-test/heads-build/v2`. Needs the person.
 - aurora-silicon/linux#9494: everything there, waiting for Core or a maintainer.
 
-Drafts are in `~/code/k116s-drafts/followups`. Nothing of this is posted.
+Texts are in `~/code/k116s-drafts/followups`.
 
 ## Done (1 January, 19:15): touchscreen test kernel
 
