@@ -3,7 +3,7 @@
 Updated: 2027-01-02 00:10 UTC
 
 ## Now
-- Touchscreen power: works with two fixes, the kernel patch and a small change to Aurora's keyboard light service. Empty desktop 5.7 W with touch on, 4.2 W with touch off (1 January). Touch is back 0.7 s after turning it on. Still to test: sleep.
+- Touchscreen power: works with two fixes, the kernel patch and a small change to Aurora's keyboard light service. Empty desktop 5.7 W with touch on, 4.2 W with touch off (1 January). Touch is back 0.7 s after turning it on. Deep sleep passes with touch on and with touch off. Next: two pull requests.
 - GitHub works after an automatic restart and login: checked in a real restart.
 - The same test kernel has the charger fixes aurora-silicon/linux#8870 and #8131, for #9157.
 - aurora-silicon/linux#9494: result for the exact commit posted. aurora-silicon/linux#9223: answered, the message is still there with #7812.
@@ -23,7 +23,7 @@ Whole Mac, on battery, measured on a K116s.
 - [x] Fixes for the lock screen and the darker video, sent to Axxzy
 - [ ] aurora-silicon/linux#9494 merged
 - [x] Axxzy's new version tested, 9.7 W against 6.7 W
-- [ ] Touchscreen power, aurora-silicon/linux#9492: patch works, sleep not tested yet
+- [ ] Touchscreen power, aurora-silicon/linux#9492: patch works, also over sleep; pull requests next
 - [ ] Full screen video on the layer
 
 ## Goal: speakers work without unlocking

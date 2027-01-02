@@ -6,7 +6,7 @@ Updated 1 January 2027, after the sleep test, from the MacBook.
 
 ## Next (1 January, 19:15): start the touchscreen test kernel
 
-Built on the Mac in `~/code/touch-power`: Aurora main `44b7f40faf5a` plus #8131, #9494 and our patch that powers the touch sensor off while nothing uses it (branch `hid/kiwi-idle-off`, only on the Mac). Running since 19:34. First result: sensor stays on, because `aurora-kbd-light` holds the touchscreen open; fix in `~/code/kbd-light`, try it with `sudo ~/code/touch-power/kbd.sh`. With both, test.py passes: 5.7 W to 4.2 W with touch off. Next is `hands.py` (lid, charger). Before: `test.py` there, then lid closed with touch on and off, then the 45 W charger. `next-step.txt` has all steps.
+Built on the Mac in `~/code/touch-power`: Aurora main `44b7f40faf5a` plus #8131, #9494 and our patch that powers the touch sensor off while nothing uses it (branch `hid/kiwi-idle-off`, only on the Mac). Running since 19:34. First result: sensor stays on, because `aurora-kbd-light` holds the touchscreen open; fix in `~/code/kbd-light`, try it with `sudo ~/code/touch-power/kbd.sh`. With both, test.py passes: 5.7 W to 4.2 W with touch off. Both lid tests pass (`hands.py`). The charger test was with a 140 W charger by mistake, so #9157 still needs the 45 W one (`charger.py`). Before: `test.py` there, then lid closed with touch on and off, then the 45 W charger. `next-step.txt` has all steps.
 
 ## Done (1 January, 18:47): retest posted
 
