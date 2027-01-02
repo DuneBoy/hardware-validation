@@ -4,6 +4,14 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, 20:45, from the MacBook.
 
+
+## Prepared (2 January, 10:40): re-test of linux#9513 and a macOS power test
+
+- kbd-light#29 is merged. linux#9513 only lacks a hardware row at its new head `0c76ffd8d462`; its author asked for a re-test on the K116s.
+- Test kernel built, not installed: `~/code/touch-power/pkg`, package `linux-aurora-touchtest` release 3 (main `44b7f40faf5a` plus #8131, #9494 and #9513 at `0c76ffd8d462`). Test: `~/code/touch-power/run-9513v2.sh`. It also shows the display's own power (`SMC PDBR`).
+- Question for macOS: does it use less power for the touchscreen while nobody touches it? `~/code/touch-power/macos/probe.c` reads the same two sensors in macOS and Linux during the same steps. This decides whether recording macOS (see linux#9492) is worth the work.
+- All next steps: `~/code/touch-power/next-step-9513v2.txt`.
+
 ## Next (1 January, 20:50): follow-ups on our open pull requests
 
 Back on the release kernel since 20:49, test kernel removed, hardware description normal again. Checked what blocks each item:
