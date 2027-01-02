@@ -4,6 +4,10 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, after the sleep test, from the MacBook.
 
+## Next (1 January, 19:15): start the touchscreen test kernel
+
+Built on the Mac in `~/code/touch-power`: Aurora main `44b7f40faf5a` plus #8131, #9494 and our patch that powers the touch sensor off while nothing uses it (branch `hid/kiwi-idle-off`, only on the Mac). Not installed. After the restart: `test.py` there, then lid closed with touch on and off, then the 45 W charger. `next-step.txt` has all steps.
+
 ## Done (1 January, 18:47): retest posted
 
 All tests of the new video layer version passed (`K116S-STATUS.md`). The result is posted on omacom/omarchy-pkgs#6340. The test kernel is removed. One more restart brings back the normal hardware description.

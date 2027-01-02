@@ -1,11 +1,11 @@
 # K116s status
 
-Updated: 2027-01-01 23:47 UTC
+Updated: 2027-01-02 00:10 UTC
 
 ## Now
-- Axxzy's new version of the video layer passes: lock screen, brightness and logout crash are fixed. One leftover: colors outside the normal range get brighter on the layer.
-- Back on the normal kernel, test kernel removed.
-- Result reported on omacom/omarchy-pkgs#6340.
+- Touchscreen power: a patch for Aurora is written and reviewed, and a test kernel with it is built. Not started yet.
+- The same test kernel has the charger fixes aurora-silicon/linux#8870 and #8131, for #9157.
+- aurora-silicon/linux#9494: result for the exact commit posted. aurora-silicon/linux#9223: answered, the message is still there with #7812.
 
 ## Goal: longer battery life
 Whole Mac, on battery, measured on a K116s.
@@ -22,7 +22,7 @@ Whole Mac, on battery, measured on a K116s.
 - [x] Fixes for the lock screen and the darker video, sent to Axxzy
 - [ ] aurora-silicon/linux#9494 merged
 - [x] Axxzy's new version tested, 9.7 W against 6.7 W
-- [ ] Touchscreen power, aurora-silicon/linux#9492
+- [ ] Touchscreen power, aurora-silicon/linux#9492: patch written, not tested yet
 - [ ] Full screen video on the layer
 
 ## Goal: speakers work without unlocking
