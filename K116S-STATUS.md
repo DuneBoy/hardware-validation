@@ -1,10 +1,10 @@
 # K116s status
 
-Updated: 2027-01-02 01:39 UTC
+Updated: 2027-01-02 01:42 UTC
 
 ## Now
-- Touchscreen power: aurora-silicon/linux#9513 by sithglan passes on this Mac at `fffb6b37a42e`, together with a small change to Aurora's keyboard light service. Empty desktop 6.0 W with touch on, 3.8 W with touch off (1 January). Touch is back after 0.7 s. Deep sleep passes with touch on and with touch off, finger touch works afterwards. Result and keyboard light pull request are drafted, not posted. Our own kernel patch stays unposted.
-- Small 45 W charger, aurora-silicon/linux#9157: 7 of 7 plug-ins held within 5 s with #8870 and #8131 (before: 3 of 8). Reply drafted.
+- Touchscreen power: aurora-silicon/linux#9513 by sithglan passes on this Mac at `fffb6b37a42e`, together with a small change to Aurora's keyboard light service. Empty desktop 6.0 W with touch on, 3.8 W with touch off (1 January). Touch is back after 0.7 s. Deep sleep passes with touch on and with touch off, finger touch works afterwards. Result posted; keyboard light pull request: aurora-silicon/kbd-light#29. Our own kernel patch stays unposted.
+- Small 45 W charger, aurora-silicon/linux#9157: 7 of 7 plug-ins held within 5 s with #8870 and #8131 (before: 3 of 8). Result posted.
 - GitHub works after an automatic restart and login: checked in a real restart.
 - Still running the test kernel. Two restarts bring the normal one back.
 - aurora-silicon/linux#9494: result for the exact commit posted. aurora-silicon/linux#9223: answered, the message is still there with #7812.
@@ -25,7 +25,7 @@ Whole Mac, on battery, measured on a K116s.
 - [ ] aurora-silicon/linux#9494 merged
 - [x] Axxzy's new version tested, 9.7 W against 6.7 W
 - [x] Touchscreen power tested, aurora-silicon/linux#9513: 6.0 W to 3.8 W with touch off
-- [ ] aurora-silicon/linux#9513 and the keyboard light fix merged
+- [ ] aurora-silicon/linux#9513 and aurora-silicon/kbd-light#29 merged
 - [ ] Full screen video on the layer
 
 ## Goal: speakers work without unlocking

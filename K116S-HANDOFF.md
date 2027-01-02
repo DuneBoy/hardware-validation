@@ -4,9 +4,9 @@ Working notes passed between the MacBook and the desktop. **Not for Aurora: leav
 
 Updated 1 January 2027, 20:45, from the MacBook.
 
-## Next (1 January, 20:45): post the results, then go back to the normal kernel
+## Next (1 January): go back to the normal kernel
 
-aurora-silicon/linux#9513 passed everything (`~/code/touch-power/run-9513.log`): 6.0 W to 3.8 W with touch off, sleep with touch on and off, finger touch. Three drafts wait for the person's OK in `~/code/k116s-drafts/touch-power`: `reply-9513.md`, `reply-9157.md`, `pr-kbd-light.md` (branch `fix/leave-touch-screens-closed` in `~/code/kbd-light`, not pushed, needs a fork). Do not open our own kernel patch, it would be a duplicate.
+aurora-silicon/linux#9513 passed everything (`~/code/touch-power/run-9513.log`): 6.0 W to 3.8 W with touch off, sleep with touch on and off, finger touch. Posted: results on aurora-silicon/linux#9513 and #9157, and the pull request aurora-silicon/kbd-light#29 (no right to turn on auto-merge there). Do not open our own kernel patch, it would be a duplicate.
 
 Back to normal, each restart needs the person's yes: restart, `sudo -n /usr/local/sbin/hands-off-kernel remove`, restart.
 
