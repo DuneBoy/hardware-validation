@@ -3,7 +3,8 @@
 Updated: 2027-01-02 00:10 UTC
 
 ## Now
-- Touchscreen power: a patch for Aurora is written and reviewed, and a test kernel with it is built. Not started yet.
+- Touchscreen power: first test on 1 January, no saving yet. The sensor never powered off, most likely because Aurora's keyboard light service keeps the touchscreen open. A fix for that service is written, the test with both is next.
+- GitHub works after an automatic restart and login: checked in a real restart.
 - The same test kernel has the charger fixes aurora-silicon/linux#8870 and #8131, for #9157.
 - aurora-silicon/linux#9494: result for the exact commit posted. aurora-silicon/linux#9223: answered, the message is still there with #7812.
 
